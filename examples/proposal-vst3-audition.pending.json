@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "musicgraph-proposal/v1",
+  "proposalId": "proposal:vst3:audition-smoke",
+  "status": "pending",
+  "target": {
+    "sectionId": "section:a",
+    "instrumentRole": "lead",
+    "trackId": "track:vst3"
+  },
+  "prompt": "Audition a short lead proposal through the VST3 smoke fixture.",
+  "notes": [
+    {
+      "id": "proposal:vst3:note:1",
+      "pitch": 72,
+      "velocity": 96,
+      "startBeat": 1.0,
+      "durationBeats": 0.25
+    },
+    {
+      "id": "proposal:vst3:note:2",
+      "pitch": 76,
+      "velocity": 90,
+      "startBeat": 1.5,
+      "durationBeats": 0.25
+    }
+  ],
+  "catalogEvidence": [
+    {
+      "songId": "mmx_test_fixture",
+      "sectionPurpose": "main_theme",
+      "role": "lead",
+      "reason": "device-smoke proposal audition fixture"
+    }
+  ],
+  "rationale": "Short pending lead notes used to validate proposal audition through the VST3 device path."
+}

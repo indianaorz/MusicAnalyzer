@@ -1,0 +1,99 @@
+{
+  "catalogEvidence": [
+    {
+      "label": "Launch Octopus",
+      "reason": "candidate source for bass proposal in main_theme section context",
+      "relationshipsByType": {},
+      "roleAssetLabels": [
+        "drums",
+        "orchestra hit",
+        "slap bass 1",
+        "brass section",
+        "vibraphone",
+        "brass section"
+      ],
+      "sectionFamilyId": "section-family:launch_octopus:1",
+      "sectionFamilyMode": "skeleton_reuse_with_modification",
+      "sectionName": "Part A (Anthem)",
+      "sectionPatternId": "385e5ff3-ae1e-4c2c-8783-ec529597173a",
+      "sectionPurpose": "main_theme",
+      "songId": "launch_octopus"
+    },
+    {
+      "label": "MMX Armored Armadillo Stage",
+      "reason": "candidate source for bass proposal in main_theme section context",
+      "relationshipsByType": {},
+      "roleAssetLabels": [
+        "percussion",
+        "synth brass rolling lead",
+        "pad 3 polysynth",
+        "synth brass call response backing",
+        "electric bass finger"
+      ],
+      "sectionFamilyId": "section-family:mmx_armored_armadillo_stage:1",
+      "sectionFamilyMode": "new",
+      "sectionName": "Part A",
+      "sectionPatternId": "09730f01-54a8-4bc5-8edd-f1728a6f7c47",
+      "sectionPurpose": "main_theme",
+      "songId": "mmx_armored_armadillo_stage"
+    },
+    {
+      "label": "MMX Boomer Kuwanger Stage",
+      "reason": "candidate source for bass proposal in main_theme section context",
+      "relationshipsByType": {},
+      "roleAssetLabels": [
+        "drums",
+        "synth bass 1",
+        "lead 2 sawtooth",
+        "pad 3 polysynth",
+        "orchestra hit"
+      ],
+      "sectionFamilyId": "section-family:mmx_boomer_kuwanger_stage:1",
+      "sectionFamilyMode": "skeleton_reuse_with_modification",
+      "sectionName": "Part A",
+      "sectionPatternId": "c35bd1d6-0ffb-4ba7-9487-c47a36c15fbb",
+      "sectionPurpose": "main_theme",
+      "songId": "mmx_boomer_kuwanger_stage"
+    }
+  ],
+  "notes": [
+    {
+      "durationBeats": 0.25,
+      "pitch": 40,
+      "source": "generated_proposal",
+      "startBeat": 0.0,
+      "velocity": 88
+    },
+    {
+      "durationBeats": 0.25,
+      "pitch": 43,
+      "source": "generated_proposal",
+      "startBeat": 0.5,
+      "velocity": 86
+    },
+    {
+      "durationBeats": 0.25,
+      "pitch": 45,
+      "source": "generated_proposal",
+      "startBeat": 1.0,
+      "velocity": 84
+    },
+    {
+      "durationBeats": 0.25,
+      "pitch": 43,
+      "source": "generated_proposal",
+      "startBeat": 1.5,
+      "velocity": 82
+    }
+  ],
+  "prompt": "write a bassline for the current section in the style of MMX",
+  "proposalId": "proposal:generated:section-a:bass:89a285ec0d",
+  "rationale": "Generated as a reviewable pending proposal from current-section context and catalog structure; source notes are not copied.",
+  "schemaVersion": "musicgraph-proposal/v1",
+  "status": "pending",
+  "target": {
+    "instrumentRole": "bass",
+    "sectionId": "section:a",
+    "trackId": "track:bass"
+  }
+}

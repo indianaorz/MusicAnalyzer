@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-project-v1.schema.json",
+  "title": "MusicGraph Project",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "title", "tempoMap", "timeSignatureMap", "keyMap", "songStructure"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-project/v1" },
+    "projectId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "tempoMap": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tempoMapEntry" }
+    },
+    "timeSignatureMap": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/timeSignatureMapEntry" }
+    },
+    "keyMap": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/keyMapEntry" }
+    },
+    "catalogSources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/catalogSource" }
+    },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "subsectionSkeletons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subsectionSkeleton" }
+    },
+    "instrumentRoleTracks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/instrumentRoleTrack" }
+    },
+    "clips": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clip" }
+    },
+    "canonicalPatterns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/canonicalPattern" }
+    },
+    "patternInstances": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/patternInstance" }
+    },
+    "patternCollections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/patternCollection" }
+    },
+    "sectionFamilies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sectionFamily" }
+    },
+    "variationFamilies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/variationFamily" }
+    },
+    "callResponseGroups": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/callResponseGroup" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationshipEdge" }
+    },
+    "songStructure": {
+      "type": "object",
+      "required": ["rootNode"],
+      "properties": {
+        "rootNode": {
+          "type": "object",
+          "required": ["id", "kind", "childEdgeIds"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "kind": { "const": "complete_song" },
+            "childEdgeIds": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "endpointKind": {
+      "enum": [
+        "song",
+        "complete_song",
+        "section",
+        "subsection_skeleton",
+        "instrument_role",
+        "clip",
+        "canonical_pattern",
+        "pattern_instance",
+        "section_family",
+        "variation_family",
+        "call_response_group",
+        "pattern_collection",
+        "note",
+        "proposal",
+        "catalog_source"
+      ]
+    },
+    "edgeType": {
+      "enum": [
+        "contains",
+        "instantiates",
+        "repetition_of",
+        "variation_of",
+        "simplification_of",
+        "rhythmic_variation_of",
+        "belongs_to_family",
+        "derived_from_proposal",
+        "imported_from"
+      ]
+    },
+    "tempoMapEntry": {
+      "type": "object",
+      "required": ["beat", "bpm"],
+      "properties": {
+        "beat": { "type": "number", "minimum": 0 },
+        "bpm": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "timeSignatureMapEntry": {
+      "type": "object",
+      "required": ["beat", "numerator", "denominator"],
+      "properties": {
+        "beat": { "type": "number", "minimum": 0 },
+        "numerator": { "type": "integer", "minimum": 1, "maximum": 255 },
+        "denominator": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "keyMapEntry": {
+      "type": "object",
+      "required": ["beat", "root", "mode"],
+      "properties": {
+        "beat": { "type": "number", "minimum": 0 },
+        "root": { "type": "string", "minLength": 1 },
+        "mode": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "materialRole": {
+      "enum": [
+        "song_root",
+        "new_material",
+        "canonical_reuse",
+        "repetition",
+        "variation",
+        "rhythmic_variation",
+        "simplification",
+        "linked_derivation"
+      ]
+    },
+    "catalogSource": {
+      "type": "object",
+      "required": ["id", "path", "schemaVersion"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "schemaVersion": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "name", "purpose", "loop"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "purpose": { "type": "string" },
+        "loop": {
+          "type": "object",
+          "required": ["startBeat", "endBeat"],
+          "properties": {
+            "startBeat": { "type": "number", "minimum": 0 },
+            "endBeat": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "subsectionSkeleton": {
+      "type": "object",
+      "required": ["id", "sectionId", "function"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "function": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "instrumentRoleTrack": {
+      "type": "object",
+      "required": ["id", "sectionId", "role", "instrumentSlotId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "instrumentSlotId": { "type": "string", "minLength": 1 },
+        "muted": { "type": "boolean" },
+        "soloed": { "type": "boolean" },
+        "recordArmed": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "canonicalPattern": {
+      "type": "object",
+      "required": ["id", "name", "instrumentRole"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "instrumentRole": { "type": "string", "minLength": 1 },
+        "sourceCatalogId": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "clip": {
+      "type": "object",
+      "required": ["id", "sectionId", "trackId", "notes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "trackId": { "type": "string", "minLength": 1 },
+        "notes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/note" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "note": {
+      "type": "object",
+      "required": ["id", "pitch", "velocity", "startBeat", "durationBeats"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "pitch": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "velocity": { "type": "integer", "minimum": 1, "maximum": 127 },
+        "startBeat": { "type": "number", "minimum": 0 },
+        "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+        "source": { "type": "string" },
+        "provenanceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rawPerformanceEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "patternInstance": {
+      "type": "object",
+      "required": ["id", "canonicalPatternId", "materialRole", "orderPath"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "canonicalPatternId": { "type": "string", "minLength": 1 },
+        "materialRole": { "$ref": "#/$defs/materialRole" },
+        "orderPath": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "patternCollection": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "sectionFamily": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "purpose": { "type": "string" },
+        "mode": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "variationFamily": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "variationType": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "callResponseGroup": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "relationshipEdge": {
+      "type": "object",
+      "required": ["id", "type", "sourceKind", "sourceId", "targetKind", "targetId", "orderIndex", "orderPath", "evidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/edgeType" },
+        "sourceKind": { "$ref": "#/$defs/endpointKind" },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "targetKind": { "$ref": "#/$defs/endpointKind" },
+        "targetId": { "type": "string", "minLength": 1 },
+        "orderIndex": {
+          "anyOf": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "orderPath": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0 }
+            },
+            { "type": "null" }
+          ]
+        },
+        "evidence": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "musicgraph-project/v1",
+  "projectId": "project:checkpoint",
+  "title": "MusicGraphDAW Checkpoint",
+  "tempoMap": [{"beat": 0, "bpm": 120}],
+  "timeSignatureMap": [{"beat": 0, "numerator": 4, "denominator": 4}],
+  "keyMap": [{"beat": 0, "root": "C", "mode": "major"}],
+  "songStructure": {
+    "rootNode": {
+      "id": "song-root:checkpoint",
+      "kind": "complete_song",
+      "childEdgeIds": ["edge:contains:root:a"]
+    }
+  },
+  "catalogSources": [
+    {
+      "id": "catalog:heuristic_exports",
+      "path": "heuristic_exports/index.json",
+      "schemaVersion": "heuristic-song-export/v3"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section:a",
+      "name": "Part A",
+      "purpose": "main_theme",
+      "loop": {
+        "startBeat": 0,
+        "endBeat": 4
+      }
+    }
+  ],
+  "subsectionSkeletons": [
+    {
+      "id": "skeleton:a:loop",
+      "sectionId": "section:a",
+      "function": "loop"
+    }
+  ],
+  "instrumentRoleTracks": [
+    {
+      "id": "track:bass",
+      "sectionId": "section:a",
+      "role": "bass",
+      "instrumentSlotId": "instrument:builtin:sine"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip:bass:a",
+      "sectionId": "section:a",
+      "trackId": "track:bass",
+      "notes": []
+    }
+  ],
+  "canonicalPatterns": [
+    {
+      "id": "pattern:bass:a",
+      "name": "Checkpoint bass cell",
+      "instrumentRole": "bass",
+      "sourceCatalogId": "catalog:heuristic_exports"
+    }
+  ],
+  "patternInstances": [
+    {
+      "id": "pattern-instance:bass:a:1",
+      "canonicalPatternId": "pattern:bass:a",
+      "materialRole": "canonical_reuse",
+      "orderPath": [0, 0, 0, 1]
+    },
+    {
+      "id": "pattern-instance:bass:a:repeat",
+      "canonicalPatternId": "pattern:bass:a",
+      "materialRole": "repetition",
+      "orderPath": [0, 0, 0, 2]
+    },
+    {
+      "id": "pattern-instance:bass:a:variation",
+      "canonicalPatternId": "pattern:bass:a",
+      "materialRole": "variation",
+      "orderPath": [0, 0, 0, 3]
+    },
+    {
+      "id": "pattern-instance:bass:a:rhythmic",
+      "canonicalPatternId": "pattern:bass:a",
+      "materialRole": "rhythmic_variation",
+      "orderPath": [0, 0, 0, 4]
+    },
+    {
+      "id": "pattern-instance:bass:a:simplified",
+      "canonicalPatternId": "pattern:bass:a",
+      "materialRole": "simplification",
+      "orderPath": [0, 0, 0, 5]
+    }
+  ],
+  "patternCollections": [
+    {
+      "id": "collection:mmx:bass",
+      "name": "MMX bass motifs"
+    }
+  ],
+  "sectionFamilies": [
+    {
+      "id": "section-family:main-theme",
+      "name": "Main theme sections",
+      "purpose": "main_theme",
+      "mode": "new"
+    }
+  ],
+  "variationFamilies": [
+    {
+      "id": "variation-family:bass:a",
+      "name": "Bass A variations",
+      "variationType": "motif_variation"
+    }
+  ],
+  "callResponseGroups": [
+    {
+      "id": "call-response:checkpoint:a",
+      "name": "Checkpoint call response"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:contains:root:a",
+      "type": "contains",
+      "sourceKind": "complete_song",
+      "sourceId": "song-root:checkpoint",
+      "targetKind": "section",
+      "targetId": "section:a",
+      "orderIndex": 0,
+      "orderPath": [0],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:section:a:skeleton",
+      "type": "contains",
+      "sourceKind": "section",
+      "sourceId": "section:a",
+      "targetKind": "subsection_skeleton",
+      "targetId": "skeleton:a:loop",
+      "orderIndex": 0,
+      "orderPath": [0, 0],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:bass",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:bass",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "clip",
+      "targetId": "clip:bass:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:pattern-instance",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:1",
+      "orderIndex": 1,
+      "orderPath": [0, 0, 0, 1],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:pattern-instance:repeat",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:repeat",
+      "orderIndex": 2,
+      "orderPath": [0, 0, 0, 2],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:pattern-instance:variation",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:variation",
+      "orderIndex": 3,
+      "orderPath": [0, 0, 0, 3],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:pattern-instance:rhythmic",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:rhythmic",
+      "orderIndex": 4,
+      "orderPath": [0, 0, 0, 4],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:pattern-instance:simplified",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:simplified",
+      "orderIndex": 5,
+      "orderPath": [0, 0, 0, 5],
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:instantiates:bass:a:1",
+      "type": "instantiates",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:1",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:instantiates:bass:a:repeat",
+      "type": "instantiates",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:repeat",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:instantiates:bass:a:variation",
+      "type": "instantiates",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:variation",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:instantiates:bass:a:rhythmic",
+      "type": "instantiates",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:rhythmic",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:instantiates:bass:a:simplified",
+      "type": "instantiates",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:simplified",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:repetition:bass:a:repeat",
+      "type": "repetition_of",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:repeat",
+      "targetKind": "pattern_instance",
+      "targetId": "pattern-instance:bass:a:1",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:variation:bass:a:variation",
+      "type": "variation_of",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:variation",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:rhythmic-variation:bass:a:rhythmic",
+      "type": "rhythmic_variation_of",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:rhythmic",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:simplification:bass:a:simplified",
+      "type": "simplification_of",
+      "sourceKind": "pattern_instance",
+      "sourceId": "pattern-instance:bass:a:simplified",
+      "targetKind": "canonical_pattern",
+      "targetId": "pattern:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:collection:bass:a",
+      "type": "belongs_to_family",
+      "sourceKind": "canonical_pattern",
+      "sourceId": "pattern:bass:a",
+      "targetKind": "pattern_collection",
+      "targetId": "collection:mmx:bass",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:section-family:a",
+      "type": "belongs_to_family",
+      "sourceKind": "section",
+      "sourceId": "section:a",
+      "targetKind": "section_family",
+      "targetId": "section-family:main-theme",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:variation-family:bass:a",
+      "type": "belongs_to_family",
+      "sourceKind": "canonical_pattern",
+      "sourceId": "pattern:bass:a",
+      "targetKind": "variation_family",
+      "targetId": "variation-family:bass:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:call-response:skeleton:a",
+      "type": "belongs_to_family",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "call_response_group",
+      "targetId": "call-response:checkpoint:a",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    },
+    {
+      "id": "edge:imported:pattern:bass:a",
+      "type": "imported_from",
+      "sourceKind": "canonical_pattern",
+      "sourceId": "pattern:bass:a",
+      "targetKind": "catalog_source",
+      "targetId": "catalog:heuristic_exports",
+      "orderIndex": null,
+      "orderPath": null,
+      "evidence": "checkpoint_fixture"
+    }
+  ]
+}

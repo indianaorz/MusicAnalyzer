@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "musicgraph-project/v1",
+  "projectId": "project:multisection-app-smoke",
+  "title": "Multisection App Smoke",
+  "tempoMap": [{"beat": 0, "bpm": 120}],
+  "timeSignatureMap": [{"beat": 0, "numerator": 4, "denominator": 4}],
+  "keyMap": [{"beat": 0, "root": "C", "mode": "major"}],
+  "songStructure": {
+    "rootNode": {
+      "id": "song-root:multisection-app-smoke",
+      "kind": "complete_song",
+      "childEdgeIds": ["edge:contains:root:a", "edge:contains:root:b"]
+    }
+  },
+  "sections": [
+    {
+      "id": "section:a",
+      "name": "Part A",
+      "purpose": "main_theme",
+      "loop": {
+        "startBeat": 0,
+        "endBeat": 4
+      }
+    },
+    {
+      "id": "section:b",
+      "name": "Part B",
+      "purpose": "return",
+      "loop": {
+        "startBeat": 4,
+        "endBeat": 8
+      }
+    }
+  ],
+  "subsectionSkeletons": [
+    {
+      "id": "skeleton:a:loop",
+      "sectionId": "section:a",
+      "function": "loop"
+    },
+    {
+      "id": "skeleton:b:loop",
+      "sectionId": "section:b",
+      "function": "loop"
+    }
+  ],
+  "instrumentRoleTracks": [
+    {
+      "id": "track:bass:a",
+      "sectionId": "section:a",
+      "role": "bass",
+      "instrumentSlotId": "instrument:builtin:sine"
+    },
+    {
+      "id": "track:pad:b",
+      "sectionId": "section:b",
+      "role": "pad",
+      "instrumentSlotId": "instrument:builtin:square"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip:bass:a",
+      "sectionId": "section:a",
+      "trackId": "track:bass:a",
+      "notes": [
+        {
+          "id": "note:bass:a:1",
+          "pitch": 40,
+          "velocity": 96,
+          "startBeat": 0,
+          "durationBeats": 0.5,
+          "source": "multisection_app_smoke_fixture",
+          "provenanceIds": [],
+          "rawPerformanceEventIds": []
+        }
+      ]
+    },
+    {
+      "id": "clip:pad:b",
+      "sectionId": "section:b",
+      "trackId": "track:pad:b",
+      "notes": [
+        {
+          "id": "note:pad:b:1",
+          "pitch": 55,
+          "velocity": 88,
+          "startBeat": 4,
+          "durationBeats": 0.5,
+          "source": "multisection_app_smoke_fixture",
+          "provenanceIds": [],
+          "rawPerformanceEventIds": []
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:contains:root:a",
+      "type": "contains",
+      "sourceKind": "complete_song",
+      "sourceId": "song-root:multisection-app-smoke",
+      "targetKind": "section",
+      "targetId": "section:a",
+      "orderIndex": 0,
+      "orderPath": [0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:root:b",
+      "type": "contains",
+      "sourceKind": "complete_song",
+      "sourceId": "song-root:multisection-app-smoke",
+      "targetKind": "section",
+      "targetId": "section:b",
+      "orderIndex": 1,
+      "orderPath": [1],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:section:a:skeleton",
+      "type": "contains",
+      "sourceKind": "section",
+      "sourceId": "section:a",
+      "targetKind": "subsection_skeleton",
+      "targetId": "skeleton:a:loop",
+      "orderIndex": 0,
+      "orderPath": [0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:section:b:skeleton",
+      "type": "contains",
+      "sourceKind": "section",
+      "sourceId": "section:b",
+      "targetKind": "subsection_skeleton",
+      "targetId": "skeleton:b:loop",
+      "orderIndex": 0,
+      "orderPath": [1, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:bass",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:bass:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:b:pad",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:b:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:pad:b",
+      "orderIndex": 0,
+      "orderPath": [1, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:a:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass:a",
+      "targetKind": "clip",
+      "targetId": "clip:bass:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:track:pad:b:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:pad:b",
+      "targetKind": "clip",
+      "targetId": "clip:pad:b",
+      "orderIndex": 0,
+      "orderPath": [1, 0, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:clip:bass:a:note:1",
+      "type": "contains",
+      "sourceKind": "clip",
+      "sourceId": "clip:bass:a",
+      "targetKind": "note",
+      "targetId": "note:bass:a:1",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:clip:pad:b:note:1",
+      "type": "contains",
+      "sourceKind": "clip",
+      "sourceId": "clip:pad:b",
+      "targetKind": "note",
+      "targetId": "note:pad:b:1",
+      "orderIndex": 0,
+      "orderPath": [1, 0, 0, 0, 0],
+      "evidence": "multisection_app_smoke_fixture"
+    }
+  ]
+}

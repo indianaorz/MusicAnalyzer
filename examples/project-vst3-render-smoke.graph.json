@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "musicgraph-project/v1",
+  "projectId": "project:vst3-render-smoke",
+  "title": "VST3 Render Smoke",
+  "tempoMap": [{"beat": 0, "bpm": 120}],
+  "timeSignatureMap": [{"beat": 0, "numerator": 4, "denominator": 4}],
+  "keyMap": [{"beat": 0, "root": "C", "mode": "major"}],
+  "songStructure": {
+    "rootNode": {
+      "id": "song-root:vst3-render-smoke",
+      "kind": "complete_song",
+      "childEdgeIds": ["edge:contains:root:a"]
+    }
+  },
+  "sections": [
+    {
+      "id": "section:a",
+      "name": "Part A",
+      "purpose": "main_theme",
+      "loop": {
+        "startBeat": 0,
+        "endBeat": 4
+      }
+    }
+  ],
+  "subsectionSkeletons": [
+    {
+      "id": "skeleton:a:loop",
+      "sectionId": "section:a",
+      "function": "loop"
+    }
+  ],
+  "instrumentRoleTracks": [
+    {
+      "id": "track:vst3",
+      "sectionId": "section:a",
+      "role": "lead",
+      "instrumentSlotId": "instrument:vst3:musicgraph-test-synth"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip:vst3:a",
+      "sectionId": "section:a",
+      "trackId": "track:vst3",
+      "notes": [
+        {
+          "id": "note:vst3:1",
+          "pitch": 60,
+          "velocity": 100,
+          "startBeat": 0,
+          "durationBeats": 0.5,
+          "source": "vst3_render_smoke_fixture",
+          "provenanceIds": [],
+          "rawPerformanceEventIds": []
+        },
+        {
+          "id": "note:vst3:2",
+          "pitch": 67,
+          "velocity": 88,
+          "startBeat": 0.5,
+          "durationBeats": 0.5,
+          "source": "vst3_render_smoke_fixture",
+          "provenanceIds": [],
+          "rawPerformanceEventIds": []
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:contains:root:a",
+      "type": "contains",
+      "sourceKind": "complete_song",
+      "sourceId": "song-root:vst3-render-smoke",
+      "targetKind": "section",
+      "targetId": "section:a",
+      "orderIndex": 0,
+      "orderPath": [0],
+      "evidence": "vst3_render_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:section:a:skeleton",
+      "type": "contains",
+      "sourceKind": "section",
+      "sourceId": "section:a",
+      "targetKind": "subsection_skeleton",
+      "targetId": "skeleton:a:loop",
+      "orderIndex": 0,
+      "orderPath": [0, 0],
+      "evidence": "vst3_render_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:vst3",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:vst3",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0],
+      "evidence": "vst3_render_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:track:vst3:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:vst3",
+      "targetKind": "clip",
+      "targetId": "clip:vst3:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0],
+      "evidence": "vst3_render_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:clip:vst3:note:1",
+      "type": "contains",
+      "sourceKind": "clip",
+      "sourceId": "clip:vst3:a",
+      "targetKind": "note",
+      "targetId": "note:vst3:1",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0, 0],
+      "evidence": "vst3_render_smoke_fixture"
+    },
+    {
+      "id": "edge:contains:clip:vst3:note:2",
+      "type": "contains",
+      "sourceKind": "clip",
+      "sourceId": "clip:vst3:a",
+      "targetKind": "note",
+      "targetId": "note:vst3:2",
+      "orderIndex": 1,
+      "orderPath": [0, 0, 0, 0, 1],
+      "evidence": "vst3_render_smoke_fixture"
+    }
+  ]
+}

@@ -2,3 +2,6 @@
 /assets/
 
 *.pyc
+
+/graphdaw_hello/build/
+/build/

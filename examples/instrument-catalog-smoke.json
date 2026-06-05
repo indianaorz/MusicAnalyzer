@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "musicgraph-instrument-catalog/v1",
+  "sourceRoots": {
+    "vst3": ["C:/Program Files/Common Files/VST3"],
+    "sf2": ["C:/SoundFonts"]
+  },
+  "summary": {
+    "total": 4,
+    "builtin": 2,
+    "vst3": 1,
+    "sf2": 1
+  },
+  "instruments": [
+    {
+      "id": "instrument:vst3:test-synth",
+      "kind": "vst3",
+      "name": "MusicGraph Test Synth",
+      "pluginFormat": "VST3",
+      "path": "build/juce-vs2022/musicgraph_test_synth_artefacts/Release/VST3/MusicGraph Test Synth.vst3",
+      "available": true,
+      "warnings": []
+    },
+    {
+      "id": "instrument:sf2:snes-bass",
+      "kind": "sf2",
+      "name": "SNES Bass SoundFont",
+      "pluginFormat": "SoundFont2",
+      "path": "soundfonts/snes-bass.sf2",
+      "available": true,
+      "sf2PresetCount": 1,
+      "sf2Presets": [
+        {
+          "name": "Bass",
+          "bank": 0,
+          "preset": 33
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "instrument:builtin:sine",
+      "kind": "builtin",
+      "name": "Built-in Sine",
+      "pluginFormat": "built_in",
+      "available": true,
+      "warnings": []
+    },
+    {
+      "id": "instrument:builtin:square",
+      "kind": "builtin",
+      "name": "Built-in Square",
+      "pluginFormat": "built_in",
+      "available": true,
+      "warnings": []
+    }
+  ]
+}

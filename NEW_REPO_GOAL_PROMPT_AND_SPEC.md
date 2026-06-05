@@ -4,7 +4,7 @@ Date: 2026-05-03
 
 ## One-Line Recommendation
 
-Build the new project as a native Windows-first DAW in C++20 using JUCE for app/audio/MIDI/plugin foundations and seriously evaluate Tracktion Engine for sequencer/arrangement behavior. Keep the AI/catalog layer as a separate data/service boundary so Codex can reason over clean project and corpus files without being inside the realtime audio thread.
+Build the new project as a native Windows-first DAW in C++20 using JUCE for app/audio/MIDI/plugin foundations and seriously evaluate Tracktion Engine for sequencer/arrangement behavior. Keep the Codex/catalog proposal layer as a separate data boundary so Codex can reason over clean project and corpus files without being inside the realtime audio thread or embedded in the app.
 
 Reasoning:
 
@@ -49,25 +49,26 @@ Product requirements:
 3. The loop repeats inside the active section while recording and overdubbing.
 4. Notes are stored as editable events on instrument-role tracks.
 5. The app stores song structure as first-class data: sections, section families, subsection skeletons, instrument-role layers, canonical patterns, pattern instances, repetitions, variations, rhythmic variations, simplifications, and source provenance.
-6. The app imports the old corpus/export JSON into a read-only catalog that Codex/AI can query.
-7. A user can prompt: "write a bassline for the current section in the style of MMX." The app exports current-section context plus relevant catalog context to the AI/proposal system.
-8. AI-generated notes appear in the piano roll as yellow proposals. They are not real notes until accepted.
+6. The app imports the old corpus/export JSON into a read-only catalog that Codex can reason over through exported context files.
+7. A user can prompt Codex outside the app, for example: "write a bassline for the current section in the style of MMX." The app exports current-section context plus relevant catalog context to files that Codex can read, and Codex answers by writing proposal JSON.
+8. Codex-generated proposal notes appear in the piano roll as yellow proposals. They are not real notes until accepted.
 9. Proposals can be auditioned, edited, accepted, rejected, or partially accepted. Accepted proposal notes become normal DAW notes with provenance linking them back to the proposal and source context.
 10. The UI must expose current song structure and the catalog of previous songs/sections/variations clearly enough that future Codex prompts can operate with minimal ambiguity.
 
-First implementation objective:
-Create the repo architecture, schemas, and a minimal vertical slice:
+First implementation checkpoint:
+Create the repo architecture, schemas, and a narrow validation slice. This checkpoint exists to prove the stack and core contracts; it is not the full product goal.
 - native app opens
 - MIDI input device can be selected
 - simple built-in instrument or sampler can sound notes
 - user can define one section and loop range
-- recording captures MIDI notes, quantizes them to a grid, and loops them back
+- recording captures MIDI notes, commits starts with the next-grid policy, quantizes durations to the grid, and loops them back
 - notes persist to a versioned project file
 - a hardcoded proposal JSON can render as yellow notes and be accepted into the track
 - a read-only importer can load the old heuristic export index and expose at least song/section/pattern counts
+- one hand-authored graph fixture can round-trip ordered sections, role/subsection children, canonical patterns, pattern instances, relationship edges, and source provenance
 
 Engineering rules:
-- Keep realtime audio/MIDI separate from AI, disk I/O, database writes, and catalog search.
+- Keep realtime audio/MIDI separate from Codex/proposal generation, disk I/O, database writes, and catalog search.
 - Use an event log or command model for undo/redo from the beginning.
 - Version every persisted schema.
 - Keep canonical pattern identity separate from in-song pattern instances.
@@ -76,32 +77,33 @@ Engineering rules:
 - Add tests for quantization, loop wrapping, graph relationships, proposal acceptance, and import of old corpus shape.
 
 Deliverables for the first Goal Mode cycle:
-1. README.md with product goal, setup, and first vertical slice.
+1. README.md with product goal, setup, and first validation checkpoint.
 2. AGENTS.md with NIMBLE-style workflow and anti-drift rules.
 3. docs/ARCHITECTURE.md.
 4. docs/DATA_MODEL.md with JSON examples.
-5. docs/MVP_VERTICAL_SLICE.md with acceptance criteria.
+5. docs/VALIDATION_CHECKPOINT.md with acceptance criteria.
 6. CMake project scaffold.
 7. src/domain with pure domain model and tests.
 8. src/app native shell stub.
 9. tools/import_old_corpus script or placeholder with contract.
 10. tests covering the domain model before complex UI work.
+11. tools/codex_proposal_workflow script that prepares validated context bundles for Codex and checks returned proposal JSON before app import.
 
 After scaffolding, stop and summarize the architecture, tradeoffs, and next build step before expanding scope.
 ```
 
 ## Product North Star
 
-MusicGraphDAW should be a DAW where composition, labeling, retrieval, and AI proposal all operate on the same project truth.
+MusicGraphDAW should be a DAW where composition, labeling, retrieval, and Codex-authored proposals all operate on the same project truth.
 
-The app is not just a piano roll with an AI text box. It is a structure-aware music workbench:
+The app is not just a piano roll with an embedded model text box. It is a structure-aware music workbench:
 
 - record playable MIDI ideas in time
 - declare song sections and loops
 - organize material into instrument roles and pattern families
 - analyze existing songs at the same level as new songs
 - retrieve relevant prior material by style, section function, instrument role, and variation lineage
-- let AI propose notes as reviewable, audible, editable musical material
+- let Codex propose notes as reviewable, audible, editable musical material through structured context and proposal files
 
 ## Transferable Learnings From The Current Repo
 
@@ -154,7 +156,8 @@ Most important pipeline correction:
 - Plugin format: VST3 first.
 - Persistence: SQLite plus project folder assets, or a single project package containing SQLite and media.
 - Offline/catalog tools: Python is acceptable for import, analysis, embedding, and migration tools.
-- AI integration: separate process or service boundary. The app writes structured context and receives structured proposals.
+- Codex/proposal integration: file-based data boundary first. The app writes structured context and receives structured proposal JSON; the real AI interaction is the user running Codex over those files, not an embedded model/API call inside the app.
+- AI runtime rule: MusicGraphDAW should not embed a chat surface, model client, Codex launcher, or autonomous agent loop. The application is responsible for project truth, context export, proposal import, validation, audition, and user acceptance. Codex remains an external collaborator operating on files the app and tools produce.
 
 ### Why Native Windows First
 
@@ -190,7 +193,7 @@ Owns:
 
 Must not:
 
-- call AI
+- call AI/model APIs or launch Codex
 - block on disk
 - block on database
 - scan catalog
@@ -238,17 +241,27 @@ The catalog should be queryable by:
 - relationship type
 - rhythmic/melodic fingerprint
 
-### AI Proposal Service
+### Codex Proposal Workflow
 
 Owns:
 
 - assembling prompt context
 - retrieving relevant catalog entries
-- asking an LLM or Codex workflow for a proposal
+- handing structured context to the user/Codex workflow
 - validating proposal JSON
 - returning proposal notes and rationale
 
-The DAW remains the source of truth. The AI never commits directly.
+The DAW remains the source of truth. Codex never commits musical material directly; it writes reviewable proposal JSON that the app validates and the user accepts, edits, partially accepts, or rejects.
+
+This is a file workflow, not an embedded model integration. The application should not call a model API, launch Codex, host a chat/agent loop, or require model credentials for the core product loop; it only writes/reads validated artifacts:
+
+1. App/tool exports `proposal-context.json`.
+2. Workflow tool validates the context and writes a Codex request bundle.
+3. The user runs Codex over the bundle, and Codex writes `proposal.pending.json`.
+4. Workflow tool validates proposal target, loop range, and source references against the original context.
+5. App loads the checked proposal as pending review material.
+
+This boundary is intentional product scope, not just a first-slice shortcut. Future AI improvements should enrich the exported context, schema validation, provenance, retrieval ranking, and proposal review UX before adding any in-app model integration.
 
 ## Core Data Model
 
@@ -263,7 +276,11 @@ The DAW remains the source of truth. The AI never commits directly.
   "timeSignatureMap": [{"beat": 0, "numerator": 4, "denominator": 4}],
   "keyMap": [{"beat": 0, "root": "E", "mode": "minor"}],
   "songStructure": {
-    "rootSectionIds": ["section:intro", "section:a", "section:b"]
+    "rootNode": {
+      "id": "song-root:new-song",
+      "kind": "complete_song",
+      "childEdgeIds": ["edge:contains:root:intro", "edge:contains:root:a", "edge:contains:root:b"]
+    }
   }
 }
 ```
@@ -336,15 +353,82 @@ The DAW remains the source of truth. The AI never commits directly.
 
 ```json
 {
-  "id": "edge:variation:1",
-  "type": "variation",
-  "sourceId": "pattern:bass-motif-a",
-  "targetId": "pattern:bass-motif-a-prime",
+  "id": "edge:variation-of:1",
+  "type": "variation_of",
+  "sourceKind": "canonical_pattern",
+  "sourceId": "pattern:bass-motif-a-prime",
+  "targetKind": "canonical_pattern",
+  "targetId": "pattern:bass-motif-a",
   "scope": "pattern",
   "evidence": "accepted_user_label",
-  "transformTags": ["rhythmic_variation", "register_shift"]
+  "transformTags": ["rhythmic_variation", "register_shift"],
+  "orderIndex": null,
+  "orderPath": null
 }
 ```
+
+### Relationship Endpoint Semantics
+
+Relationship endpoints must be typed. The app must not infer endpoint kind from id prefixes alone.
+
+Required endpoint kinds:
+
+- `song`
+- `complete_song`
+- `section`
+- `subsection_skeleton`
+- `instrument_role`
+- `clip`
+- `canonical_pattern`
+- `pattern_instance`
+- `section_family`
+- `variation_family`
+- `call_response_group`
+- `pattern_collection`
+- `note`
+- `proposal`
+- `catalog_source`
+
+Required edge families:
+
+- `contains`: parent container to ordered child container or instance. Contains edges must include `orderIndex` and `orderPath`.
+- `instantiates`: pattern instance to canonical pattern.
+- `repetition_of`: pattern instance to prior pattern instance or canonical pattern.
+- `variation_of`: pattern instance or canonical pattern to source instance or canonical pattern.
+- `simplification_of`: simplified instance or pattern to source instance or pattern.
+- `rhythmic_variation_of`: rhythmic variant to source instance or pattern.
+- `belongs_to_family`: section, skeleton, pattern, or instance to a first-class family/group endpoint such as `section_family`, `variation_family`, `call_response_group`, or `pattern_collection`.
+- `derived_from_proposal`: committed note, clip, pattern instance, or canonical pattern to accepted proposal.
+- `imported_from`: catalog entity to source file/object provenance.
+
+Containment and ordering are instance-level by default. Canonical-to-canonical edges describe reusable identity or family relationships; instance-to-instance edges describe in-song occurrences and local lineage. Cross-level edges are allowed only when the edge type makes the boundary explicit, such as `instantiates`, `derived_from_proposal`, or `imported_from`.
+
+For every parent container, authored child order is stored on `contains` edges:
+
+- `orderIndex` is the zero-based sibling index under the parent.
+- `orderPath` is the full recursive path from the `complete_song` root to the child.
+- siblings with the same parent must have unique `orderIndex` values.
+- graph reconstruction must sort child edges by `orderIndex`, not by id, name, file order, or creation time.
+- non-`contains` edges set `orderIndex` and `orderPath` to `null` unless a future schema version defines ordering for that edge type.
+
+`complete_song` is the explicit recursive graph root endpoint for a song project or catalog song. The `song` entity owns project-level metadata; the `complete_song` node is the first structural container under that metadata and is represented by `songStructure.rootNode`. Flat section id arrays may exist only as derived caches, not as the source of truth.
+
+### Structural Graph Acceptance Criteria
+
+The ultimate product must prove that song structure is not stored as a flat list. A valid project or imported catalog song must be able to round-trip and display:
+
+- one `complete_song` root with ordered child sections
+- section purpose and section family identity
+- subsection or instrument-role skeletons inside each section
+- ordered child instances for each container
+- canonical pattern identity separate from every in-song pattern instance
+- explicit material role for each child: `new_material`, `canonical_reuse`, `repetition`, `variation`, `rhythmic_variation`, `simplification`, or `linked_derivation`
+- provenance from source file, imported catalog object, recorded raw event, or accepted proposal
+- relationship edges whose endpoint kinds and edge semantics are valid according to the schema
+- pattern collections imported or authored as `pattern_collection` endpoints, with membership and family relationships preserved
+- a graph/browser view that can show raw source structure, normalized structure, and lineage without hiding the edge types
+
+The first validation checkpoint only needs one small fixture that exercises this contract. The full product goal is for every sufficiently labeled imported song and every created song to satisfy it.
 
 ### Proposal
 
@@ -398,10 +482,25 @@ When recording:
 2. The raw input event is never used for direct-through sound.
 3. The engine computes the next quantized trigger beat and schedules audible playback through the selected instrument at that grid position.
 4. Raw note-on/note-off events are recorded unchanged for provenance and future re-quantization.
-5. On note completion, the note start and end are quantized to the nearest grid step.
+5. The committed note start uses the same scheduled trigger beat that the user heard during quantized monitoring.
 6. If the note crosses loop end, it is either split or wrapped according to a documented policy.
 7. The quantized note is added to the active clip.
 8. The loop scheduler plays committed notes on the next pass.
+
+Default quantized timing policy:
+
+- `rawNoteOnBeat` and `rawNoteOffBeat` are always preserved.
+- active loop ranges are half-open: `[loopStartBeat, loopEndBeat)`.
+- `next_grid(rawNoteOnBeat, gridSize)` means the smallest grid-aligned beat greater than or equal to `rawNoteOnBeat` inside the active loop.
+- if `rawNoteOnBeat` is already on a grid boundary, `next_grid` returns that same beat.
+- if `next_grid` would equal or exceed `loopEndBeat`, it wraps to `loopStartBeat` on the next loop pass.
+- `monitoredStartBeat = next_grid(rawNoteOnBeat, gridSize)`.
+- `committedStartBeat = monitoredStartBeat`, not nearest grid.
+- `rawDurationBeat = rawNoteOffBeat - rawNoteOnBeat`.
+- `committedDurationBeat = max(gridSize, nearest_grid_duration(rawDurationBeat, gridSize))`.
+- `committedEndBeat = committedStartBeat + committedDurationBeat` before loop-boundary handling.
+- playback on later loop passes uses committed timing, so the stored note matches what the user heard while recording.
+- alternate quantization policies may be added later, but they must be explicit project settings and must not destroy raw performance provenance.
 
 Default loop-crossing policy:
 
@@ -411,7 +510,7 @@ Default loop-crossing policy:
 
 ## Proposal Lifecycle
 
-AI notes must move through this state machine:
+Codex-authored proposal notes must move through this state machine:
 
 ```text
 draft request -> pending proposal -> auditioned -> accepted/rejected/partially accepted -> committed notes
@@ -425,7 +524,7 @@ Rules:
 - Accepted notes adopt normal track color.
 - Accepted notes retain proposal provenance.
 - Rejected proposals remain in history but do not render by default.
-- The AI cannot overwrite committed user notes unless the user explicitly selects a replace operation.
+- The proposal workflow cannot overwrite committed user notes unless the user explicitly selects a replace operation.
 
 ## UI Specification
 
@@ -438,7 +537,7 @@ Required regions:
 - Track list: instrument role, plugin/instrument slot, mute, solo, record arm.
 - Piano roll: notes, grid, loop boundary, playhead, selected track.
 - Pattern graph/sidebar: current section tree, canonical patterns, instances, variations.
-- Catalog/AI panel: current context, retrieval results, proposal request, pending proposals.
+- Catalog/proposal panel: current context, retrieval results, proposal request, pending proposals.
 
 Proposal visuals:
 
@@ -469,7 +568,7 @@ For new songs:
 3. Record or draw notes into role tracks.
 4. Promote useful clips to canonical patterns.
 5. Create repetitions/variations intentionally.
-6. Ask AI for proposals against current structure.
+6. Ask Codex for proposals against current structure by exporting context files and importing proposal JSON.
 7. Accept proposals into the same graph model.
 
 ## Import From Old Repo
@@ -486,14 +585,17 @@ It should map:
 - old `pattern` to `CatalogPattern`
 - old `patternInstance` to `CatalogPatternInstance`
 - old `relationships` to catalog edges
+- old collections or collection candidates to `PatternCollection` / `pattern_collection`
 - old `sectionAssetManifests` to `SectionAssetManifest`
 - old `variationFamilies`, `sectionFamilies`, `callResponseGroups` to first-class catalog groups
 
 Do not require old data to be perfect. Preserve import warnings and unresolved semantics.
 
-## MVP
+## Ultimate Product Scope
 
-### Must Have
+This section describes the full MusicGraphDAW goal, not the first implementation checkpoint. The first checkpoint is intentionally smaller and exists only to validate the architecture, realtime path, persistence contract, proposal lifecycle, and structural graph model.
+
+### Core Capabilities
 
 - Builds on Windows.
 - Native app opens.
@@ -501,26 +603,47 @@ Do not require old data to be perfect. Preserve import warnings and unresolved s
 - MIDI keyboard quantized monitoring works through one simple built-in instrument.
 - User can create one section and set loop bounds.
 - User can record while looping.
-- Notes quantize to nearest grid step.
+- Committed note starts use the next-grid monitored trigger; durations quantize to grid duration.
 - Recorded notes play back on subsequent loops.
 - Project saves and reloads.
 - Pending proposal JSON renders as yellow notes.
 - Accept proposal commits notes into the track.
+- Selected-note piano-roll edit commands can move, resize, transpose, and delete notes with all-or-nothing validation.
 - Import old catalog index and display counts.
-- VST3 instrument scan and load.
-- SF2 or sample-based instrument path.
 - Undo/redo for note edits and proposal acceptance.
 - Section/track/pattern graph browser.
+
+### Full DAW And Catalog Capabilities
+
+- VST3 instrument scan and load.
+- SF2 or sample-based instrument path.
+- Versioned instrument inventory for built-in, VST3, and SF2 candidates exists before plugin hosting is introduced.
 - MIDI export.
 - Old corpus song detail browser.
 - Advanced harmonic analysis.
 - Multi-take lanes.
 
+### Ultimate Acceptance Criteria
+
+The full product is successful when:
+
+- a user can create a song, declare sections, loop inside a section, record MIDI from a physical keyboard, and hear quantized monitored playback
+- recorded raw performance events, committed notes, clips, sections, role tracks, pattern instances, canonical patterns, proposals, and provenance all persist to a versioned project file
+- every committed Codex-authored note enters through proposal review and remains linked to proposal context after acceptance
+- imported songs and newly created songs use the same graph model
+- the graph can distinguish canonical pattern identity from in-song occurrence identity
+- ordered section and subsection decomposition can be inspected recursively from `complete_song` to leaf material
+- repetition, variation, rhythmic variation, simplification, family membership, containment, proposal provenance, and source provenance are explicit edge semantics
+- catalog retrieval can select relevant prior material by style tag, section purpose, instrument role, subsection skeleton, loop policy, relationship type, and musical fingerprint
+- realtime audio/MIDI remains isolated from AI, disk I/O, catalog search, and blocking plugin scans
+- VST3/SF2 support works without becoming a prerequisite for validating the simpler built-in-instrument recording loop
+
 ## Test Plan
 
 Pure domain tests:
 
-- quantize to nearest grid
+- next-grid committed note starts plus grid-quantized durations
+- `next_grid` boundary cases: on-grid stays on-grid, just-after-grid advances, near-loop-end wraps to loop start on the next pass
 - loop wrap and split
 - section range validation
 - proposal accept/reject/partial accept
@@ -535,7 +658,7 @@ Realtime/manual smoke:
 - loop does not drift over several minutes
 - overdub does not duplicate note-off events
 - plugin load failure does not crash app
-- audio thread keeps running when catalog search or AI request is active
+- audio thread keeps running when catalog search or Codex/proposal work is active
 
 ## Anti-Drift Rules
 
@@ -544,8 +667,8 @@ Realtime/manual smoke:
 - Do not treat accepted and proposed notes as the same state.
 - Do not collapse canonical pattern identity into note clips.
 - Do not infer style solely from song name. Use section skeletons, instrument roles, and variation families.
-- Do not put AI, disk I/O, plugin scanning, or catalog search on the audio thread.
-- Do not overbuild VST support before the simple MIDI loop recording vertical slice works.
+- Do not put Codex/proposal generation, disk I/O, plugin scanning, or catalog search on the audio thread.
+- Do not overbuild VST support before the simple MIDI loop recording validation checkpoint works.
 
 ## Suggested Repo Layout
 
@@ -557,7 +680,7 @@ MusicGraphDAW/
   docs/
     ARCHITECTURE.md
     DATA_MODEL.md
-    MVP_VERTICAL_SLICE.md
+    VALIDATION_CHECKPOINT.md
     OLD_REPO_LEARNINGS.md
   src/
     app/
@@ -567,6 +690,9 @@ MusicGraphDAW/
     proposal/
   tools/
     import_old_corpus/
+    export_proposal_context/
+    codex_proposal_workflow/
+    scan_instruments/
     proposal_validator/
   tests/
     domain/
@@ -574,7 +700,10 @@ MusicGraphDAW/
   schemas/
     musicgraph-project-v1.schema.json
     musicgraph-proposal-v1.schema.json
+    musicgraph-proposal-context-v1.schema.json
+    musicgraph-codex-proposal-workflow-v1.schema.json
     musicgraph-catalog-v1.schema.json
+    musicgraph-instrument-catalog-v1.schema.json
   examples/
     proposal-bassline.pending.json
 ```

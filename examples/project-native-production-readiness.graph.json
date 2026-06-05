@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "musicgraph-project/v1",
+  "projectId": "project:native-production-readiness",
+  "title": "Native Production Readiness",
+  "tempoMap": [{"beat": 0, "bpm": 120}],
+  "timeSignatureMap": [{"beat": 0, "numerator": 4, "denominator": 4}],
+  "keyMap": [{"beat": 0, "root": "C", "mode": "major"}],
+  "songStructure": {
+    "rootNode": {
+      "id": "song-root:native-production-readiness",
+      "kind": "complete_song",
+      "childEdgeIds": ["edge:contains:root:a"]
+    }
+  },
+  "sections": [
+    {
+      "id": "section:a",
+      "name": "Part A",
+      "purpose": "main_theme",
+      "loop": {
+        "startBeat": 0,
+        "endBeat": 4
+      }
+    }
+  ],
+  "subsectionSkeletons": [
+    {
+      "id": "skeleton:a:loop",
+      "sectionId": "section:a",
+      "function": "loop"
+    }
+  ],
+  "instrumentRoleTracks": [
+    {
+      "id": "track:bass",
+      "sectionId": "section:a",
+      "role": "bass",
+      "instrumentSlotId": "instrument:builtin:sine"
+    },
+    {
+      "id": "track:lead",
+      "sectionId": "section:a",
+      "role": "lead",
+      "instrumentSlotId": "instrument:vst3:test-synth"
+    },
+    {
+      "id": "track:pad",
+      "sectionId": "section:a",
+      "role": "pad",
+      "instrumentSlotId": "instrument:sf2:snes-bass"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip:bass:a",
+      "sectionId": "section:a",
+      "trackId": "track:bass",
+      "notes": []
+    },
+    {
+      "id": "clip:lead:a",
+      "sectionId": "section:a",
+      "trackId": "track:lead",
+      "notes": []
+    },
+    {
+      "id": "clip:pad:a",
+      "sectionId": "section:a",
+      "trackId": "track:pad",
+      "notes": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:contains:root:a",
+      "type": "contains",
+      "sourceKind": "complete_song",
+      "sourceId": "song-root:native-production-readiness",
+      "targetKind": "section",
+      "targetId": "section:a",
+      "orderIndex": 0,
+      "orderPath": [0],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:section:a:skeleton",
+      "type": "contains",
+      "sourceKind": "section",
+      "sourceId": "section:a",
+      "targetKind": "subsection_skeleton",
+      "targetId": "skeleton:a:loop",
+      "orderIndex": 0,
+      "orderPath": [0, 0],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:bass",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:bass",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:lead",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:lead",
+      "orderIndex": 1,
+      "orderPath": [0, 0, 1],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:skeleton:a:pad",
+      "type": "contains",
+      "sourceKind": "subsection_skeleton",
+      "sourceId": "skeleton:a:loop",
+      "targetKind": "instrument_role",
+      "targetId": "track:pad",
+      "orderIndex": 2,
+      "orderPath": [0, 0, 2],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:track:bass:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:bass",
+      "targetKind": "clip",
+      "targetId": "clip:bass:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 0, 0],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:track:lead:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:lead",
+      "targetKind": "clip",
+      "targetId": "clip:lead:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 1, 0],
+      "evidence": "native_production_readiness_fixture"
+    },
+    {
+      "id": "edge:contains:track:pad:clip",
+      "type": "contains",
+      "sourceKind": "instrument_role",
+      "sourceId": "track:pad",
+      "targetKind": "clip",
+      "targetId": "clip:pad:a",
+      "orderIndex": 0,
+      "orderPath": [0, 0, 2, 0],
+      "evidence": "native_production_readiness_fixture"
+    }
+  ]
+}

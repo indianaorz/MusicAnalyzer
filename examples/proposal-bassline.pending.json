@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "musicgraph-proposal/v1",
+  "proposalId": "proposal:checkpoint:bassline",
+  "status": "pending",
+  "target": {
+    "sectionId": "section:a",
+    "instrumentRole": "bass",
+    "trackId": "track:bass"
+  },
+  "prompt": "Write a bassline for the current section in the style of MMX.",
+  "notes": [
+    {
+      "pitch": 40,
+      "velocity": 86,
+      "startBeat": 1.0,
+      "durationBeats": 0.25
+    },
+    {
+      "pitch": 43,
+      "velocity": 82,
+      "startBeat": 1.25,
+      "durationBeats": 0.25
+    }
+  ],
+  "catalogEvidence": [
+    {
+      "songId": "mmx_boomer_kuwanger_stage",
+      "sectionPurpose": "main_theme",
+      "role": "synth bass",
+      "reason": "similar loop policy and persistent subsection skeleton"
+    }
+  ],
+  "rationale": "Short repeated bass cells with small rhythmic turns; no source notes copied."
+}

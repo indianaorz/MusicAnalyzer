@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-catalog-v1.schema.json",
+  "title": "MusicGraph Catalog Summary",
+  "type": "object",
+  "required": ["schemaVersion", "summary"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-catalog/v1" },
+    "summary": {
+      "type": "object",
+      "required": ["songs", "sections", "patterns", "patternInstances", "relationships", "collections"],
+      "properties": {
+        "songs": { "type": "integer", "minimum": 0 },
+        "sections": { "type": "integer", "minimum": 0 },
+        "patterns": { "type": "integer", "minimum": 0 },
+        "patternInstances": { "type": "integer", "minimum": 0 },
+        "relationships": { "type": "integer", "minimum": 0 },
+        "collections": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "facets": {
+      "type": "object",
+      "properties": {
+        "relationshipTypes": { "$ref": "#/$defs/countMap" },
+        "collectionTypes": { "$ref": "#/$defs/countMap" },
+        "materialRoles": { "$ref": "#/$defs/countMap" },
+        "primitiveTypes": { "$ref": "#/$defs/countMap" },
+        "sectionPurposes": { "$ref": "#/$defs/countMap" },
+        "subsectionFunctions": { "$ref": "#/$defs/countMap" },
+        "loopPolicies": { "$ref": "#/$defs/countMap" },
+        "containerKinds": { "$ref": "#/$defs/countMap" },
+        "sectionFamilyModes": { "$ref": "#/$defs/countMap" }
+      },
+      "additionalProperties": true
+    },
+    "songs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/catalogSong" }
+    }
+  },
+  "$defs": {
+    "countMap": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "catalogSong": {
+      "type": "object",
+      "required": ["songId", "label", "path", "sections", "patterns", "patternInstances", "relationships", "collections"],
+      "properties": {
+        "songId": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "path": { "type": "string", "minLength": 1 },
+        "sourcePath": { "type": "string" },
+        "sections": { "type": "integer", "minimum": 0 },
+        "patterns": { "type": "integer", "minimum": 0 },
+        "patternInstances": { "type": "integer", "minimum": 0 },
+        "relationships": { "type": "integer", "minimum": 0 },
+        "collections": { "type": "integer", "minimum": 0 },
+        "sectionPurposes": { "$ref": "#/$defs/countMap" },
+        "subsectionFunctions": { "$ref": "#/$defs/countMap" },
+        "loopPolicies": { "$ref": "#/$defs/countMap" },
+        "sectionPlans": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sectionPlan" }
+        },
+        "roleAssets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/roleAsset" }
+          }
+        },
+        "relationshipsByType": { "$ref": "#/$defs/countMap" },
+        "families": { "$ref": "#/$defs/catalogFamilies" },
+        "patternDetails": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/catalogPattern" }
+        },
+        "patternInstanceDetails": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/catalogPatternInstance" }
+        },
+        "relationshipEdges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/catalogRelationshipEdge" }
+        },
+        "sourceSettingsRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceSettingsRef" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "catalogPattern": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "normalizedName": { "type": "string" },
+        "primitiveType": { "type": ["string", "null"] },
+        "containerKind": { "type": ["string", "null"] },
+        "orderedChildPatternIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "reductionLineage": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sourceRef": { "type": "object" },
+        "harmonicFingerprint": { "$ref": "#/$defs/harmonicFingerprint" },
+        "rhythmicFingerprint": { "$ref": "#/$defs/rhythmicFingerprint" }
+      },
+      "additionalProperties": true
+    },
+    "harmonicFingerprint": {
+      "type": "object",
+      "required": ["noteCount", "pitchRange", "bassPitchClass", "strongestPitchClass", "uniquePitchClasses", "pitchClassCounts", "durationWeightedPitchClassCounts"],
+      "properties": {
+        "noteCount": { "type": "integer", "minimum": 0 },
+        "pitchRange": {
+          "type": "object",
+          "required": ["low", "high"],
+          "properties": {
+            "low": { "type": "integer", "minimum": 0, "maximum": 127 },
+            "high": { "type": "integer", "minimum": 0, "maximum": 127 }
+          },
+          "additionalProperties": false
+        },
+        "bassPitchClass": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "strongestPitchClass": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "uniquePitchClasses": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 11 }
+        },
+        "pitchClassCounts": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "durationWeightedPitchClassCounts": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "rhythmicFingerprint": {
+      "type": "object",
+      "required": ["noteCount", "spanTicks", "totalDurationTicks", "smallestGridTicks", "uniqueDurationTicks", "durationTickCounts", "onsetIntervalTicks"],
+      "properties": {
+        "noteCount": { "type": "integer", "minimum": 0 },
+        "spanTicks": { "type": "integer", "minimum": 0 },
+        "totalDurationTicks": { "type": "integer", "minimum": 0 },
+        "smallestGridTicks": { "type": "integer", "minimum": 0 },
+        "uniqueDurationTicks": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "durationTickCounts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "onsetIntervalTicks": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "catalogPatternInstance": {
+      "type": "object",
+      "required": ["id", "sourcePatternId", "canonicalPatternId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourcePatternId": { "type": "string" },
+        "canonicalPatternId": { "type": "string" },
+        "parentInstanceId": { "type": ["string", "null"] },
+        "childInstanceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "orderIndex": { "type": ["integer", "null"], "minimum": 0 },
+        "orderPath": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "materialRole": { "type": ["string", "null"] },
+        "primitiveType": { "type": ["string", "null"] },
+        "sourceRef": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "catalogRelationshipEdge": {
+      "type": "object",
+      "required": ["id", "edgeType", "oldType", "sourceKind", "sourceId", "targetKind", "targetId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "edgeType": { "type": "string" },
+        "oldType": { "type": "string" },
+        "sourceKind": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "targetKind": { "type": "string" },
+        "targetId": { "type": "string" },
+        "scope": { "type": "string" },
+        "label": { "type": ["string", "null"] },
+        "groupId": { "type": ["string", "null"] },
+        "mode": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "sourceSettingsRef": {
+      "type": "object",
+      "required": ["settingsPath", "exists"],
+      "properties": {
+        "settingsPath": { "type": "string", "minLength": 1 },
+        "exists": { "type": "boolean" },
+        "title": { "type": "string" },
+        "root": { "type": ["integer", "null"] },
+        "scale": { "type": ["string", "null"] },
+        "copyMode": { "type": ["string", "null"] },
+        "snapMode": { "type": ["string", "null"] },
+        "patternCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "sectionPlan": {
+      "type": "object",
+      "required": ["id", "name", "primitiveType", "orderIndex"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "normalizedName": { "type": "string" },
+        "primitiveType": { "type": "string" },
+        "containerKind": { "type": ["string", "null"] },
+        "sectionPurpose": { "type": ["string", "null"] },
+        "loopPolicy": { "type": ["string", "null"] },
+        "sectionFamilyId": { "type": ["string", "null"] },
+        "sectionFamilyMode": { "type": ["string", "null"] },
+        "sectionSkeletonId": { "type": ["string", "null"] },
+        "orderedChildPatternIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "assetManifest": { "$ref": "#/$defs/sectionAssetManifest" },
+        "orderIndex": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "sectionAssetManifest": {
+      "type": "object",
+      "properties": {
+        "assetCount": { "type": "integer", "minimum": 0 },
+        "assetPatternIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "assetLabels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "assetNormalizedLabels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "loopAssetCount": { "type": "integer", "minimum": 0 },
+        "fillAssetCount": { "type": "integer", "minimum": 0 },
+        "callResponseAssetCount": { "type": "integer", "minimum": 0 },
+        "motifAssetCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "roleAsset": {
+      "type": "object",
+      "required": ["sectionPatternId", "assetPatternId", "assetNormalizedLabel"],
+      "properties": {
+        "sectionPatternId": { "type": "string", "minLength": 1 },
+        "sectionName": { "type": "string" },
+        "sectionPurpose": { "type": ["string", "null"] },
+        "assetPatternId": { "type": "string", "minLength": 1 },
+        "assetLabel": { "type": "string" },
+        "assetNormalizedLabel": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "catalogFamilies": {
+      "type": "object",
+      "properties": {
+        "sectionFamilies": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "variationFamilies": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "callResponseGroups": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "collections": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

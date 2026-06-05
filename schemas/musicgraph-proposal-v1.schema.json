@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-proposal-v1.schema.json",
+  "title": "MusicGraph Proposal",
+  "type": "object",
+  "required": ["schemaVersion", "proposalId", "status", "target", "notes"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-proposal/v1" },
+    "proposalId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["pending", "auditioned", "accepted", "rejected", "partially_accepted"] },
+    "target": {
+      "type": "object",
+      "required": ["sectionId", "instrumentRole", "trackId"],
+      "properties": {
+        "sectionId": { "type": "string", "minLength": 1 },
+        "instrumentRole": { "type": "string", "minLength": 1 },
+        "trackId": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "prompt": { "type": "string" },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pitch", "velocity", "startBeat", "durationBeats"],
+        "properties": {
+          "pitch": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "velocity": { "type": "integer", "minimum": 1, "maximum": 127 },
+          "startBeat": { "type": "number" },
+          "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+          "sourceGraphClipId": { "type": "string", "minLength": 1 },
+          "sourceGraphNoteId": { "type": "string", "minLength": 1 },
+          "sourceCatalogPatternId": { "type": "string", "minLength": 1 },
+          "sourceCatalogStartTick": { "type": ["number", "null"], "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "catalogEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["songId", "reason"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "reason": { "type": "string" },
+          "sectionPatternId": { "type": "string" },
+          "sectionName": { "type": "string" },
+          "sectionPurpose": { "type": "string" },
+          "sectionFamilyId": { "type": "string" },
+          "sectionFamilyMode": { "type": "string" },
+          "roleAssetLabels": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "relationshipTypes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "patternDetailCount": { "type": "integer", "minimum": 0 },
+          "patternInstanceDetailCount": { "type": "integer", "minimum": 0 },
+          "sourceSettingsRefCount": { "type": "integer", "minimum": 0 },
+          "queryScore": { "type": "number" },
+          "queryEvidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "relationshipsByType": {
+            "type": "object",
+            "additionalProperties": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "rationale": { "type": "string" }
+  },
+  "additionalProperties": true
+}

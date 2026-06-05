@@ -1,0 +1,183 @@
+# Validation Checkpoint
+
+This checkpoint is not the full MusicGraphDAW product. It is the first proof that the project can safely grow toward the full goal.
+
+## Acceptance Criteria
+
+- The root CMake project configures with Visual Studio 2022.
+- `musicgraph_domain_tests` builds and passes.
+- `musicgraph_engine_tests` builds and passes.
+- The native Windows app shell builds.
+- The app can enumerate MIDI input devices through the Windows API.
+- The app can enumerate audio output devices through the Windows waveOut API.
+- The built-in tone preview and loop/monitor audition path route through the selected waveOut audio output device.
+- The app can cycle the active quantize grid.
+- The JUCE app shell can select an available JUCE audio output device before preview or loop playback attaches the audio callback.
+- The JUCE app shell can toggle an audible transport metronome and render click accents through finite section-loop preview and continuous built-in loop playback.
+- The JUCE app shell can draw selected-section loop start/end boundaries and advance an active playhead in the piano roll while selected-section loop transport runs.
+- The app can arm a selected WinMM MIDI input, persist raw note-on events immediately, and convert note-on/off pairs into committed notes through the selected next-grid domain recording command.
+- The app can schedule live monitor tones at the next selected grid boundary while selected-section loop transport is active.
+- The app can play a generated test tone.
+- The app can start/stop selected-section loop transport and play due committed notes for the selected role track.
+- The app can overdub MIDI notes against the active selected-section transport and preserve raw absolute transport beats across loop wrap.
+- Engine logic can advance a sample-clock transport from audio callback sample counts to project beats using the project tempo map, including tempo-map changes and stopped-transport sample cursor movement.
+- Engine logic can snapshot selected-section loop playback data off the callback and connect sample-clock transport windows to that immutable snapshot, including wrapped loop notes and sample offsets for due committed notes.
+- Domain logic can create a new titled song project as a valid minimal graph with one section, one subsection skeleton, one role track, and one empty clip.
+- Domain logic treats project tempo, time-signature, and key maps as explicit validated project state that is defaulted for new/checkpoint projects, imported from graph JSON, persisted in project-state files, exported in proposal context, and written as Standard MIDI File meta events.
+- The app seeds a one-section project with loop bounds and a bass role track.
+- The checkpoint project includes a subsection skeleton, canonical pattern, canonical/repetition/variation/rhythmic-variation/simplification pattern instances, pattern collection, section family, variation family, call-response group, and catalog-source provenance.
+- The app can add a second ordered section with its own subsection skeleton, bass role track, and clip.
+- The JUCE app shell can duplicate the active section as a later ordered variation with cloned role tracks, copied notes, section-family membership, and pattern-variation lineage.
+- The app can select the current section and update current-section loop bounds through domain commands.
+- Domain logic and the JUCE app shell can update selected-section purpose through graph-domain commands, persist it, inspect it, and export it in proposal context.
+- Domain logic and the JUCE app shell can update selected-section loop policy through graph-domain commands, persist it in current `musicgraph-project-state/v5`, read prior `v4` loop policies, default older `v1`/`v2`/`v3` states to `loop`, inspect it, and export it in proposal context.
+- Domain logic and the JUCE app shell can update selected-section family identity through a first-class `section_family` node plus `belongs_to_family` edge, inspect it, and export family id/name/mode in proposal context.
+- Domain logic and the JUCE app shell can update selected-track canonical-pattern variation-family identity through a first-class `variation_family` node plus `canonical_pattern -> variation_family` `belongs_to_family` edge, inspect it, and export family id/name/type in proposal context.
+- Domain logic and the JUCE app shell can update selected-track canonical-pattern collection membership through a first-class `pattern_collection` node plus `canonical_pattern -> pattern_collection` `belongs_to_family` edge, inspect it, and export collection id/name in proposal context.
+- Domain logic and the JUCE app shell can update selected-track subsection-skeleton call-response membership through a first-class `call_response_group` node plus `subsection_skeleton -> call_response_group` `belongs_to_family` edge, inspect it, and export group id/name in proposal context.
+- Domain logic and the JUCE app shell can author a selected-section asset manifest from role tracks, persist it in `musicgraph-project-state/v5`, inspect its asset count, and export role assets in proposal context while older project states load without invented manifests.
+- Domain logic and the JUCE app shell can update the selected track's subsection skeleton function through graph-domain commands, persist it, inspect it, and export it in proposal context.
+- The app can add/select a lead role track in the current section and use the selected track for recording, loop preview, timeline rendering, proposal actions, and proposal-context export.
+- Instrument-role tracks carry mute, solo, and record-arm state; the JUCE track list displays clickable `M/S/R` flags, section playback respects mute/solo filtering, and app recording paths require the selected track to be record-armed.
+- The app exposes an editable Codex proposal prompt and includes that prompt in `proposal-context.json`; a non-empty `proposal.prompt.txt` can override the field for deterministic prompt-export runs, and a non-empty `proposal.style.txt` can fill a `{style}` placeholder or append a style clause.
+- The app can load a read-only catalog preview from `catalog.json` or `heuristic_exports/index.json` and display prior song, section, pattern, pattern-instance, relationship-edge, source-settings, harmonic fingerprint, collection, purpose, edge-type, skeleton, and role-asset context.
+- The JUCE app shell can load read-only old-corpus catalog evidence, display compact song/section/pattern counts in the Catalog/Proposal panel, and include loaded catalog hints in exported proposal context.
+- The app can load `instrument-catalog.json` and display built-in/VST3/SF2 instrument inventory counts without loading plugin code.
+- The app can assign the selected role track to an available instrument inventory slot while leaving production realtime VST3/SF2 loading out of the checkpoint.
+- The app displays the selected track's current preview/fallback render mode and project-wide preview-backend readiness counts through the shared engine instrument-backend resolver.
+- The built-in `instrument:builtin:sine` and `instrument:builtin:square` slots produce distinct preview waveforms for tone, loop, monitor, and proposal audition playback.
+- The app falls back to a simulated recorded MIDI note when no physical MIDI input device is selected, using the same next-grid policy as the domain tests.
+- The app renders committed notes separately from yellow pending proposal notes for the selected role track in the checkpoint timeline.
+- The app can export the current section, target track, track-list instrument/mute/solo/record-arm state, graph state, graph inspection counts, primitive inventory, ordered generation-pipeline steps, recursive decomposition, resolved prompt, and loaded catalog preview summary/facet/hint context to `proposal-context.json`.
+- The JUCE app shell can export a matching Codex request bundle containing `proposal-context.json`, structure-aware `CODEX_PROMPT.md`, and `workflow.manifest.json` with a context digest plus structure/catalog evidence flags, without embedding model calls or committing generated notes.
+- The Codex proposal workflow tool can package that context into a request bundle and validate returned pending proposal JSON against the original context digest, target, loop range, and source references.
+- The app can load `proposal.pending.json` generated by the offline proposal service as yellow pending proposal material through Win32 Load, JUCE startup, or JUCE Load paths only after proposal status, target, loop range, and graph source references validate. Returned `codex_request/proposal.pending.json` files must also have a manifest target matching the active section/track/role, a matching manifest context digest when present, and catalog-evidence song/section ids plus note-level catalog pattern/tick provenance present in the bundled catalog context.
+- The JUCE app shell preserves proposal prompt/rationale/catalog-evidence summaries from loaded proposal JSON and shows rationale plus first catalog evidence in the Catalog/Proposal panel for review.
+- The app can select and highlight a committed note on the selected role track, then edit/delete that selected note through graph-domain commands.
+- The app can move, resize, and transpose the selected committed note through keyboard commands backed by the selected-note domain commands.
+- The JUCE app shell can draw a committed note into the selected role track from an empty piano-roll grid position without creating raw MIDI provenance.
+- The JUCE app shell can move and resize selected committed notes directly by dragging them in the piano roll, using the same selected-note domain commands.
+- Domain logic supports selected-note piano-roll edits for moving, resizing, transposing, and deleting note selections atomically before any production editor UI depends on them.
+- The app can promote the selected role-track clip into a canonical pattern and in-song pattern instance.
+- The app can export committed project notes to `MusicGraphDAW.export.mid` as a Standard MIDI File.
+- The app can create an active take lane from the selected role-track clip.
+- The app can select a proposal note, edit it, move/resize it by dragging in the JUCE piano roll while it remains pending material, audition the full active proposal, mute a selected proposal note for full-proposal audition, solo-audition the selected proposal note, accept all notes, partially accept the selected note, or reject the active pending proposal for the selected role track.
+- Proposal acceptance is validated as append-only: accepted notes become committed `accepted_proposal` notes with ordered containment and `derived_from_proposal` provenance while existing committed notes retain their ids, timing, raw-event provenance, and order. Replacing user material remains a separate explicit edit operation, not an acceptance side effect.
+- The app can undo and redo checkpoint mutations without persisting editor-local history.
+- The app can save the versioned checkpoint project state to `MusicGraphDAW.checkpoint.mgd`.
+- The app can load `MusicGraphDAW.checkpoint.mgd`, parse it, validate it, and replace the in-memory project.
+- The app can import a migrated `musicgraph-project/v1` graph JSON, validate it, and replace the in-memory project so old-corpus songs and new checkpoint songs use the same domain model.
+- `tools/import_midi_project/import_midi_project.py` can import a Standard MIDI File into a minimal valid `musicgraph-project/v1` graph with an imported section, skeleton, role tracks, clips, note events, explicit beat-0 timing maps, raw note-on/off provenance, and source digest metadata.
+- The JUCE app shell can load a generated old-corpus migrated project graph artifact, validate it as `ProjectState`, and render its ordered `complete_song` graph tree through the same graph-structure panel used for hand-authored/new-song project graphs.
+- The JUCE app shell can export a `musicgraph-proposal-context/v1` artifact from a generated old-corpus migrated project graph, and the proposal-context validator can accept that app-exported context for the external Codex workflow.
+- A generated old-corpus migrated project graph can drive the full file proposal boundary: JUCE app context export, Codex request-bundle preparation, deterministic pending-proposal generation, workflow drift check, and JUCE app bundle-proposal load as pending review material.
+- A generated old-corpus migrated project graph can also drive checked bundle-proposal acceptance in the JUCE app, committing the generated notes only after explicit app acceptance and preserving proposal id plus request-context digest provenance.
+- Accepted generated notes from a generated old-corpus migrated project graph can survive a versioned JUCE app project-state save/load round trip with proposal id plus request-context digest provenance intact.
+- Accepted generated notes from a generated old-corpus migrated project graph can enter Standard MIDI export only after acceptance, increasing exported note-on events by the accepted committed-note count.
+- The app can display loaded-project graph inspection counts for project structure, current section/track contents, and lineage/provenance edges.
+- The JUCE app shell can render the current section as an ordered graph tree from `complete_song` through section, subsection skeleton, role track, clip, note, and pattern-instance material without creating a flat structure cache.
+- Domain logic validates:
+  - next-grid committed starts
+  - quantized live-monitor scheduling
+  - immediate raw MIDI event capture before note commit
+  - selected-grid transport recording
+  - grid-quantized durations
+  - loop split/wrap behavior
+  - selected-track loop transport advancement and wrap scheduling
+  - loop-transport overdub recording across wrap
+  - loop playback-window scheduling, including wrapped windows ordered by trigger offset
+  - proposal audition-window scheduling
+  - clip note promotion into canonical patterns and pattern instances
+  - typed relationship endpoints
+  - ordered `contains` edges
+  - rooted recursive `orderPath` values
+  - canonical pattern and pattern-instance separation
+  - repetition, variation, rhythmic-variation, and simplification lineage edges
+  - source provenance through `imported_from`
+  - explicit project tempo, time-signature, and key maps
+  - versioned project-state persistence, including `musicgraph-project-state/v5` proposal review metadata with graph-validated persisted proposal material, track control state, section loop policy, and section asset manifests while preserving `v1`/`v2`/`v3`/`v4` reads
+  - command-log entries for recorded notes and proposal acceptance
+  - undo/redo snapshots outside persisted project state
+  - committed note edit and delete commands
+  - drawn committed notes with clip containment and no raw MIDI event provenance
+  - selected-note batch move, resize, transpose, and delete commands with all-or-nothing validation
+  - active clip take lanes, take-lane persistence, take-lane playback, take-lane MIDI export, and take-lane promotion
+  - role-track/clip addition for newly declared sections
+  - multiple instrument-role tracks inside one section
+  - section duplication as variation material with cloned tracks, copied notes, section-family membership, and pattern-variation lineage
+  - Standard MIDI File export headers, track chunks, project tempo/time-signature/key metadata, and note-on/note-off ordering
+  - first-class section families, variation families, pattern collections, and call-response groups
+  - canonical-pattern variation-family membership for selected-track graph inspection and proposal context
+  - canonical-pattern collection membership for selected-track graph inspection and proposal context
+  - subsection-skeleton call-response membership for selected-track graph inspection and proposal context
+  - proposal context JSON export from project state, project timing maps, caller-provided prompt text, and optional catalog preview evidence
+  - proposal JSON parsing before project insertion
+  - proposal source metadata preservation from graph/catalog seeds through acceptance
+  - catalog preview JSON parsing for normalized importer output, old-corpus pattern details, pattern-instance details, relationship edges, source settings references, and raw heuristic export indexes
+  - migrated project graph JSON parsing into `ProjectState`
+  - proposal audition, selected-note mute/solo audition, edit, rejection, full acceptance, and partial acceptance
+  - proposal acceptance provenance
+  - project graph inspection counts for structure, current section/track contents, lineage, import provenance, and proposal provenance
+  - old-corpus summary counts including sections and collections
+- Engine logic validates bounded realtime event queue FIFO ordering, wraparound, overflow rejection, and dropped-event telemetry.
+- Engine logic validates sample-clock transport beat advancement from project tempo maps, bounded realtime transport tick event handoff, immutable loop playback snapshots, and sample-clock loop playback note scheduling with block-relative sample offsets.
+- Engine logic validates MIDI short-message decoding and safe-thread draining of queued callback events into raw project performance provenance while ignoring non-note traffic.
+- Engine logic validates safe-thread next-grid monitor scheduling from queued MIDI note-on callback events, including wrap to the next section-loop boundary.
+- Engine logic validates safe-thread raw note-on/off pairing from queued MIDI callback events into quantized committed notes, including held notes across drain cycles and orphaned note-off handling.
+- `tools/import_old_corpus/import_old_corpus.py` can read `heuristic_exports/index.json`, `heuristic_exports/songs/*.json`, and referenced `user_settings/*.json`; report counts; preserve queryable catalog facets; and expose per-song section plans, role assets, relationship types, family/collection metadata, pattern details, pattern-instance details, normalized relationship edges, source settings references, and harmonic pitch-class plus rhythmic duration/onset fingerprints when source notes are available.
+- `tools/export_proposal_context/export_proposal_context.py` can export current-section context plus primitive inventory, ordered generation-pipeline steps, recursive decomposition, and old-corpus relevance hints ranked by section-purpose, target role-asset matches, and current-track musical fingerprint hints for proposal generation.
+- `tools/query_catalog/query_catalog.py` can rank old-corpus section and pattern evidence by style text, section purpose, instrument role assets, relationship type, skeleton/family ids, loop policy, subsection function, harmonic pitch class, rhythmic duration ticks, and rhythmic onset-interval ticks.
+- `tools/migrate_catalog_song/migrate_catalog_song.py` can migrate one catalog song into a reviewable `musicgraph-project/v1` graph that preserves ordered sections, subsection skeletons, role tracks, clips, canonical patterns, contained non-root pattern instances, repetition/variation/rhythmic-variation lineage edges, families, collections, source counts, skipped uncontained instance ids, and provenance edges.
+- `tools/migrate_catalog_corpus/migrate_catalog_corpus.py` can migrate and validate all 11 catalog songs, preserve aggregate source lineage totals, optionally materialize available source `s_notes`, write reviewable per-song project graph artifacts, and emit a `musicgraph-corpus-migration/v1` manifest.
+- `tools/validate_corpus_migration/validate_corpus_migration.py` can validate `musicgraph-corpus-migration/v1` manifests for summary/count drift and, when requested, verify every generated per-song project graph with the project-graph validator.
+- `tools/validate_project_graph/validate_project_graph.py` can validate checkpoint and migrated project graphs for core section/track/clip/note fields, endpoint references, explicit timing maps, containment reachability, duplicate sibling order, recursive order paths, relationship edge-family semantics, exact pattern-instance instantiation targets, canonical-pattern provenance, raw performance event provenance, proposal provenance endpoints, and authoritative root child edges.
+- `tools/summarize_project_graph/summarize_project_graph.py` can validate a checkpoint or migrated project graph and emit section summaries, relationship counts, note/materialized-note counts, primitive inventories, ordered generation-pipeline steps, recursive decomposition trees, and proposal target candidates for app-facing import/audit work.
+- `tools/project_arrangement_projection/project_arrangement_projection.py` can validate a project graph, emit `musicgraph-arrangement-projection/v1` sections/tracks/clips/note events for future sequencer adapters, preserve source graph ids and digest, add top-level role/instrument lanes, section markers, timing events, derived ordered MIDI note-on/note-off event streams, contiguous section arrangement beat spans, and source/local/arrangement note ranges, validate that projection counts, lane totals, event totals, marker spans, timing events, and timeline spans still match the source graph, and generate/validate `musicgraph-arrangement-projection-corpus/v1` manifests for all generated old-corpus project graphs.
+- `tools/sequencer_projection_smoke/sequencer_projection_smoke.py` can consume validated arrangement projections, emit `musicgraph-sequencer-projection-smoke/v1` edit/track/clip/marker/timing/MIDI create operations for a future sequencer adapter, validate that report against the source projection digest and counts, and generate/validate `musicgraph-sequencer-projection-smoke-corpus/v1` manifests for every generated old-corpus arrangement projection.
+- `tools/sequencer_capture_smoke/sequencer_capture_smoke.py` can consume a validated arrangement projection, verify its source project graph, emit `musicgraph-sequencer-capture-smoke/v1` raw capture and loop-record command drafts for a future sequencer adapter, validate raw-event provenance plus quantized loop-split committed segments against the source projection and project graph target ids, and generate/validate corpus manifests that include explicit no-capture reports for empty projections.
+- `tools/proposal_context_validator/validate_proposal_context.py` can validate `musicgraph-proposal-context/v1`, including target-track membership in `graph.instrumentRoleTracks`, track-list instrument/mute/solo/record-arm state, graph inspection counts, primitive inventory, generation-pipeline steps, recursive decomposition, ranked query evidence, and materialized note evidence.
+- `tools/codex_proposal_workflow/codex_proposal_workflow.py` can prepare a Codex request bundle from validated context, write structure-aware prompt guidance for primitive inventory, generation-pipeline, and recursive-decomposition fields, and check a returned pending proposal for context/target/source/range drift before the app loads it.
+- `tools/proposal_service/generate_proposal.py` can convert proposal context into schema-valid pending proposal JSON with structure-aware rationale, catalog evidence, materialized-note seeds, or current-graph note seeds when present and no direct project commit.
+- `tools/scan_instruments/scan_instruments.py` can emit and validate `musicgraph-instrument-catalog/v1` for built-in preview instruments, VST3 candidates, and SF2 SoundFont files without loading plugin code; for SF2 files it can extract RIFF preset-directory metadata without parsing sample data.
+- `tools/render_sf2_preview/render_sf2_preview.py`, `musicgraph_sf2_offline_render`, and the shared `musicgraph_sf2_renderer` engine library can render a simple SF2 preset/instrument/sample zone outside catalog/plugin scan paths, including native C++ CLI, JUCE app preview, and preloaded selected-track snapshot loop smokes against `assets/FluidR3_GM.sf2` when that asset is present.
+- Domain logic can parse `musicgraph-instrument-catalog/v1`, preserve optional SF2 preset metadata, and reject summary drift or malformed external instrument records.
+- Domain logic can assign role tracks to instrument slot ids and validate assignments against available instrument catalog entries.
+- Engine logic can resolve instrument catalog entries and project track instrument-slot assignments against the current Win32 preview backend and planned JUCE/VST3, SF2 sampler, and Tracktion-style backend capabilities, then summarize project-wide backend readiness.
+- `musicgraph_backend_readiness` can emit `musicgraph-backend-readiness/v1` JSON for a project graph and backend mode, including input provenance digests, backend capability flags, the combined `native-production` VST3 plus SF2/sample target, and can fail as a readiness gate when tracks are unavailable or use preview fallback.
+- `tools/validate_backend_readiness/validate_backend_readiness.py` can validate `musicgraph-backend-readiness/v1` artifacts for input provenance shape, optional input digest verification against source files, project-id and track-assignment consistency against the referenced project graph, backend/render-mode enums, backend capability consistency, render-mode compatibility with those capabilities, summary arithmetic, and per-track audible/fallback consistency.
+- CTest can generate a `native-production` backend-readiness artifact from the mixed VST3 plus SF2/sample fixture and validate that artifact, including input digest verification and project graph semantic verification, with the Python checker.
+- CTest can generate a full old-corpus migration manifest plus per-song project graph artifacts and validate that manifest against every generated project graph.
+- CTest can run the JUCE app graph-structure smoke against a generated migrated old-corpus project graph, proving app import is exercised on real migrated corpus output rather than only hand-authored fixtures.
+- CTest can run the JUCE app proposal-context export smoke against a generated migrated old-corpus project graph and validate the resulting context artifact before Codex proposal work consumes it.
+- CTest can run the generated old-corpus proposal round trip through bundle preparation, pending proposal generation, workflow checking, and JUCE app pending-proposal load without committing generated notes.
+- CTest can run the generated old-corpus proposal acceptance path after workflow checking, proving accepted generated notes become committed material with proposal id and request-context digest provenance.
+- CTest can save and reload the JUCE project state after generated old-corpus proposal acceptance, proving accepted generated notes and their proposal id plus request-context digest provenance persist.
+- CTest can export Standard MIDI after generated old-corpus proposal acceptance, proving pending generated notes do not export until accepted into committed graph material.
+- CTest can turn an embedded Standard MIDI File fixture into a validated `musicgraph-project/v1` graph artifact through the offline MIDI import boundary, project that imported graph through the same arrangement adapter contract as authored and migrated projects, and route it through JUCE app graph display, proposal-context export/validation, project-state save/load, and committed-note MIDI export.
+- CTest can generate and validate an arrangement projection artifact from a multisection project graph, proving the future JUCE/Tracktion sequencer handoff can be tested with lane-level clip grouping, section markers, timing events, derived MIDI event pairs, and contiguous arrangement timing without replacing graph truth.
+- CTest can generate and validate dependency-free sequencer projection smoke reports from both the multisection arrangement artifact and the corpus-wide arrangement projection manifest, proving the adapter create-operation shape before a Tracktion dependency is introduced.
+- CTest can generate and validate a dependency-free sequencer capture smoke report from the multisection arrangement artifact, proving the reverse recording handoff can return raw provenance and committed-note command drafts without replacing graph truth.
+- CTest can generate and validate a corpus-wide arrangement projection manifest from the migrated old-corpus project graph artifacts, proving every imported song can cross the future sequencer adapter boundary while preserving source graph digests.
+- Optional JUCE gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, `musicgraph_juce_smoke` can build and run against JUCE audio/MIDI/device/plugin-host modules without becoming a default dependency.
+- The JUCE app smoke suite validates catalog-assigned VST3 committed-note preview, delayed monitor-note preview, pending proposal audition, and continuous selected-track loop playback through the selected track's instrument catalog slot.
+- Optional JUCE app shell gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, `musicgraph_juce_app` can build a first DAW workspace UI from a validated project graph and pending proposal JSON, and its `--smoke` mode can validate the view model plus new-song initialization with project timing maps, active section selection, active track selection, old-corpus catalog-context loading/export, structure authoring for sections/tracks/loop bounds/section purpose/loop policy/section family/variation family/pattern collection/call response/asset manifest/skeleton function, current-section graph tree rendering from ordered `contains` edges, project tempo-map update, quantize-grid update, audio-output selection, metronome toggle/click rendering, piano-roll loop-boundary/playhead rendering, active-section variation duplication, next-grid recording with raw provenance, drawn committed-note insertion without raw MIDI provenance, MIDI input selection policy, MIDI input callback handoff into off-callback note commit, MIDI monitor scheduling/rendering from a separate safe-thread queue through built-in and VST3 instrument preview paths, active selected-section loop transport overdub across loop wrap plus playback-snapshot refresh, instrument-catalog load and selected-track assignment for built-in/VST3/SF2 candidates, catalog-assigned VST3 selected-track preview and continuous loop playback, active take-lane creation, clip promotion into canonical pattern and pattern instance graph material, undo/redo of project mutations with active snapshot refresh, versioned project save/open, Standard MIDI export with timing metadata, proposal-context export with timing maps, prompt/style file overrides, and Codex request-bundle files, pending proposal load from top-level or bundle-return paths with loop/source validation, proposal rationale/evidence panel display, proposal audition without committing, selected proposal-note mute and solo audition without committing, proposal accept with committed-note snapshot playback, proposal reject with hidden notes and persisted rejected-proposal review history, proposal-note edit, proposal-note partial accept with committed-note snapshot playback, committed-note transpose/move/resize/delete, direct piano-roll drag move/resize for committed notes and pending proposal notes, project-tempo-map built-in audio preview, finite SF2 selected-track and proposal audition previews from an assigned instrument catalog slot, continuous SF2 selected-track loop playback through an immutable loop playback snapshot and preloaded SoundFont sample data, project-tempo-map multi-track built-in section-loop preview, continuous built-in selected-section loop playback through an immutable loop playback snapshot and sample-clock-driven JUCE `AudioSource`, selected VST3-assigned track preview and finite repeated VST3 loop preview through a hosted plugin on the UI/smoke path, continuous selected VST3-assigned track loop playback through an immutable loop playback snapshot and hosted-plugin JUCE `AudioSource`, and selected-section loop preview `AudioSource` callback paths under CTest without a long-running UI session.
+- Optional JUCE offline render gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, `musicgraph_juce_offline_render` can validate a `musicgraph-project/v1` graph and render project-tempo-map-scheduled committed built-in sine/square notes to a WAV artifact outside the realtime path.
+- Optional VST3 host/render gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, the build can create `MusicGraph Test Synth.vst3`, load it through `musicgraph_vst3_offline_render`, feed project-tempo-map-scheduled graph MIDI into the plugin, and write a non-silent WAV.
+- Optional JUCE device smoke gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, `musicgraph_juce_device_smoke` can open the default audio output, run a short callback-generated tone, enumerate MIDI inputs, enable the first available MIDI input, queue short MIDI callback messages through the realtime handoff, and with `--inject-test-note` drain a deterministic callback note pair into next-grid monitor scheduling, raw project provenance, and a next-grid committed note off-callback without touching graph/catalog/proposal state from the callback.
+- Optional VST3 device smoke gate: when configured with `MUSICGRAPHDAW_ENABLE_JUCE=ON`, `musicgraph_vst3_device_smoke` can validate a project graph fixture, reject pending proposal JSON with target, loop-range, status, or graph-source drift before scratch-project mutation, load valid proposal material for audition, accept the same proposal into scratch committed graph notes with proposal provenance, expand a selected section loop into project-tempo-map-scheduled MIDI before device start, inject a domain-scheduled next-grid monitor note, load the test VST3, process graph/proposal-derived scheduled MIDI through the plugin inside a JUCE audio callback, and verify non-silent device output.
+- Catalog tooling tests cover normalized section plans, role assets, and proposal-context relevance ranking.
+- Proposal-service tests cover pending proposal generation and target validation.
+- `tools/proposal_validator/validate_proposal.py` can validate `examples/proposal-bassline.pending.json`.
+
+## Out Of Scope For This Checkpoint
+
+- production JUCE app/audio migration
+- complete JUCE app replacement for the Win32 checkpoint shell
+- Tracktion Engine
+- production realtime VST3 hosting in the app; the checkpoint has offline, app-preview, and short project-driven device-smoke JUCE VST3 gates
+- production realtime SF2 sampler implementation; the checkpoint only has offline, finite app-preview, and preloaded selected-track snapshot loop SF2 rendering
+- embedded AI/API model calls; Codex proposal work happens out-of-process when the user runs Codex over exported/imported JSON files
+- production catalog search ranking
+- old corpus full graph migration
+
+These are full-product goals, but not prerequisites for validating the architecture.

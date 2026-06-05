@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-backend-readiness-v1.schema.json",
+  "title": "MusicGraph Backend Readiness",
+  "type": "object",
+  "required": ["schemaVersion", "backend", "inputs", "capabilities", "projectId", "summary", "tracks"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-backend-readiness/v1" },
+    "backend": { "enum": ["win32-preview", "juce-vst3", "sf2-sampler", "native-production", "tracktion"] },
+    "inputs": {
+      "type": "object",
+      "required": ["projectGraph"],
+      "properties": {
+        "projectGraph": {
+          "type": "object",
+          "required": ["path", "digest"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "digest": { "type": "string", "pattern": "^[0-9a-f]{16}$" }
+          },
+          "additionalProperties": false
+        },
+        "instrumentCatalog": {
+          "type": "object",
+          "required": ["path", "digest"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "digest": { "type": "string", "pattern": "^[0-9a-f]{16}$" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["builtinPreview", "vst3PluginHosting", "sf2Sampling", "arrangementEngine"],
+      "properties": {
+        "builtinPreview": { "type": "boolean" },
+        "vst3PluginHosting": { "type": "boolean" },
+        "sf2Sampling": { "type": "boolean" },
+        "arrangementEngine": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "projectId": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": [
+        "totalTracks",
+        "audibleTracks",
+        "fallbackTracks",
+        "unavailableTracks",
+        "builtinPreviewTracks",
+        "vst3PluginTracks",
+        "soundFontTracks"
+      ],
+      "properties": {
+        "totalTracks": { "type": "integer", "minimum": 0 },
+        "audibleTracks": { "type": "integer", "minimum": 0 },
+        "fallbackTracks": { "type": "integer", "minimum": 0 },
+        "unavailableTracks": { "type": "integer", "minimum": 0 },
+        "builtinPreviewTracks": { "type": "integer", "minimum": 0 },
+        "vst3PluginTracks": { "type": "integer", "minimum": 0 },
+        "soundFontTracks": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "trackId",
+          "instrumentSlotId",
+          "renderMode",
+          "canRenderAudibly",
+          "usesPreviewFallback",
+          "detail"
+        ],
+        "properties": {
+          "trackId": { "type": "string" },
+          "instrumentSlotId": { "type": "string" },
+          "renderMode": {
+            "enum": ["unavailable", "builtin_preview", "vst3_plugin", "soundfont", "preview_fallback"]
+          },
+          "canRenderAudibly": { "type": "boolean" },
+          "usesPreviewFallback": { "type": "boolean" },
+          "detail": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

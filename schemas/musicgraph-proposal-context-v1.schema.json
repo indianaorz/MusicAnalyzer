@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-proposal-context-v1.schema.json",
+  "title": "MusicGraph Proposal Context",
+  "type": "object",
+  "required": ["schemaVersion", "request", "currentSection", "targetTrack", "graph", "catalog"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-proposal-context/v1" },
+    "request": {
+      "type": "object",
+      "required": ["prompt", "sectionId", "trackId", "instrumentRole"],
+      "properties": {
+        "prompt": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "trackId": { "type": "string", "minLength": 1 },
+        "instrumentRole": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "currentSection": {
+      "type": "object",
+      "required": ["id", "purpose", "loop"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string" },
+        "loopPolicy": { "type": "string" },
+        "sectionFamilyId": { "type": "string" },
+        "sectionFamilyName": { "type": "string" },
+        "sectionFamilyMode": { "type": "string" },
+        "assetManifest": {
+          "type": "object",
+          "properties": {
+            "roleAssets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["trackId", "role", "label", "required"],
+                "properties": {
+                  "trackId": { "type": "string", "minLength": 1 },
+                  "role": { "type": "string" },
+                  "label": { "type": "string" },
+                  "required": { "type": "boolean" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "loop": {
+          "type": "object",
+          "required": ["startBeat", "endBeat"],
+          "properties": {
+            "startBeat": { "type": "number" },
+            "endBeat": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "targetTrack": {
+      "type": "object",
+      "required": ["id", "sectionId", "role", "instrumentSlotId", "muted", "soloed", "recordArmed"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "instrumentSlotId": { "type": "string" },
+        "muted": { "type": "boolean" },
+        "soloed": { "type": "boolean" },
+        "recordArmed": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "graph": {
+      "type": "object",
+      "required": ["rootNode", "instrumentRoleTracks", "relationships"],
+      "properties": {
+        "rootNode": { "type": "object" },
+        "instrumentRoleTracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "sectionId", "role", "instrumentSlotId", "muted", "soloed", "recordArmed"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "sectionId": { "type": "string", "minLength": 1 },
+              "role": { "type": "string", "minLength": 1 },
+              "instrumentSlotId": { "type": "string" },
+              "muted": { "type": "boolean" },
+              "soloed": { "type": "boolean" },
+              "recordArmed": { "type": "boolean" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "canonicalPatterns": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "patternInstances": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "primitiveInventory": {
+          "type": "object",
+          "properties": {
+            "structural": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "lineage": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "grouping": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "functions": {
+              "type": "object",
+              "properties": {
+                "sectionPurposes": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+                "subsectionFunctions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+                "loopPolicies": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+                "canonicalPatternRoles": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "generationPipeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["function"],
+            "properties": {
+              "function": { "type": "string", "minLength": 1 },
+              "sourceKind": { "type": "string" },
+              "sourceId": { "type": "string" },
+              "outputKind": { "type": "string" },
+              "outputId": { "type": "string" },
+              "childCount": { "type": "integer", "minimum": 0 },
+              "committedNoteCount": { "type": "integer", "minimum": 0 },
+              "patternInstanceCount": { "type": "integer", "minimum": 0 },
+              "children": {
+                "type": "array",
+                "items": { "type": "object" }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "recursiveDecomposition": {
+          "type": "object",
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "type": "string", "minLength": 1 },
+            "id": { "type": "string", "minLength": 1 },
+            "children": {
+              "type": "array",
+              "items": { "type": "object" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "inspection": {
+          "type": "object",
+          "properties": {
+            "sectionCount": { "type": "integer", "minimum": 0 },
+            "subsectionSkeletonCount": { "type": "integer", "minimum": 0 },
+            "trackCount": { "type": "integer", "minimum": 0 },
+            "clipCount": { "type": "integer", "minimum": 0 },
+            "noteCount": { "type": "integer", "minimum": 0 },
+            "canonicalPatternCount": { "type": "integer", "minimum": 0 },
+            "patternInstanceCount": { "type": "integer", "minimum": 0 },
+            "lineageCounts": {
+              "type": "object",
+              "additionalProperties": { "type": "integer", "minimum": 0 }
+            },
+            "currentSection": { "type": "object" },
+            "currentTrack": {
+              "type": "object",
+              "properties": {
+                "subsectionSkeletonId": { "type": "string" },
+                "subsectionSkeletonFunction": { "type": "string" },
+                "variationFamilies": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name", "variationType"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "name": { "type": "string" },
+                      "variationType": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "patternCollections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "name": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "callResponseGroups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "name": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "catalog": {
+      "type": "object",
+      "required": ["summary", "relevanceHints"],
+      "properties": {
+        "summary": { "type": "object" },
+        "musicalQuery": {
+          "type": "object",
+          "properties": {
+            "source": { "type": "string" },
+            "ticksPerBeat": { "type": "integer", "minimum": 1 },
+            "noteCount": { "type": "integer", "minimum": 0 },
+            "pitchClasses": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0, "maximum": 11 }
+            },
+            "durationTicks": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1 }
+            },
+            "onsetIntervalTicks": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "additionalProperties": false
+        },
+        "queryEvidence": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": { "const": "musicgraph-catalog-query/v1" },
+            "results": {
+              "type": "array",
+              "items": { "type": "object" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "detailEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["songId"],
+            "properties": {
+              "songId": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" },
+              "sections": { "type": "integer", "minimum": 0 },
+              "patterns": { "type": "integer", "minimum": 0 },
+              "patternInstances": { "type": "integer", "minimum": 0 },
+              "relationships": { "type": "integer", "minimum": 0 },
+              "collections": { "type": "integer", "minimum": 0 },
+              "matchingSections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sectionPatternId": { "type": "string" },
+                    "sectionName": { "type": "string" },
+                    "sectionPurpose": { "type": "string" },
+                    "loopPolicy": { "type": "string" },
+                    "sectionFamilyId": { "type": "string" },
+                    "sectionFamilyMode": { "type": "string" },
+                    "sectionSkeletonId": { "type": "string" },
+                    "roleAssetLabels": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "patternDetails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "primitiveType": { "type": "string" },
+                    "containerKind": { "type": "string" },
+                    "sectionPurpose": { "type": "string" },
+                    "subsectionFunction": { "type": "string" },
+                    "loopPolicy": { "type": "string" },
+                    "orderedChildPatternIds": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "harmonicFingerprint": {
+                      "type": "object",
+                      "properties": {
+                        "noteCount": { "type": "integer", "minimum": 0 },
+                        "bassPitchClass": { "type": "integer", "minimum": -1, "maximum": 11 },
+                        "strongestPitchClass": { "type": "integer", "minimum": -1, "maximum": 11 }
+                      },
+                      "additionalProperties": true
+                    },
+                    "rhythmicFingerprint": {
+                      "type": "object",
+                      "properties": {
+                        "noteCount": { "type": "integer", "minimum": 0 },
+                        "spanTicks": { "type": "integer", "minimum": 0 },
+                        "totalDurationTicks": { "type": "integer", "minimum": 0 },
+                        "smallestGridTicks": { "type": "integer", "minimum": 0 },
+                        "uniqueDurationTicks": {
+                          "type": "array",
+                          "items": { "type": "integer", "minimum": 1 }
+                        },
+                        "onsetIntervalTicks": {
+                          "type": "array",
+                          "items": { "type": "integer", "minimum": 1 }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "patternInstanceDetails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "sourcePatternId": { "type": "string" },
+                    "canonicalPatternId": { "type": "string" },
+                    "materialRole": { "type": "string" },
+                    "primitiveType": { "type": "string" },
+                    "orderPath": {
+                      "type": "array",
+                      "items": { "type": "integer", "minimum": 0 }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "relationshipEdges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "edgeType": { "type": "string" },
+                    "oldType": { "type": "string" },
+                    "sourceId": { "type": "string" },
+                    "targetId": { "type": "string" },
+                    "scope": { "type": "string" },
+                    "label": { "type": "string" }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "sourceSettingsRefs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "settingsPath": { "type": "string" },
+                    "exists": { "type": "boolean" },
+                    "title": { "type": "string" },
+                    "scale": { "type": "string" },
+                    "copyMode": { "type": "string" },
+                    "snapMode": { "type": "string" },
+                    "patternCount": { "type": "integer", "minimum": 0 }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "noteEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["clipId", "notes", "reason"],
+            "properties": {
+              "projectId": { "type": "string" },
+              "sourceSongId": { "type": "string" },
+              "sourceLabel": { "type": "string" },
+              "sectionId": { "type": "string" },
+              "sectionName": { "type": "string" },
+              "sectionPurpose": { "type": "string" },
+              "trackId": { "type": "string" },
+              "trackRole": { "type": "string" },
+              "clipId": { "type": "string", "minLength": 1 },
+              "sourcePatternId": { "type": "string" },
+              "reason": { "type": "string", "minLength": 1 },
+              "notes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["pitch", "startBeat", "durationBeats"],
+                  "properties": {
+                    "pitch": { "type": "integer", "minimum": 0, "maximum": 127 },
+                    "velocity": { "type": "integer", "minimum": 1, "maximum": 127 },
+                    "startBeat": { "type": "number" },
+                    "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+                    "sourcePatternId": { "type": "string" },
+                    "sourceStartTick": { "type": ["number", "null"], "minimum": 0 }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "relevanceHints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["songId", "reason"],
+            "properties": {
+              "songId": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

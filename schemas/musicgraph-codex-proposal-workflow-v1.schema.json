@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-codex-proposal-workflow-v1.schema.json",
+  "title": "MusicGraph Codex Proposal Workflow",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "contextDigest",
+    "contextFile",
+    "promptFile",
+    "expectedProposalFile",
+    "request",
+    "structureContext",
+    "catalogContext",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-codex-proposal-workflow/v1" },
+    "requestId": { "type": "string", "minLength": 1 },
+    "contextDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "contextFile": { "type": "string", "minLength": 1 },
+    "promptFile": { "type": "string", "minLength": 1 },
+    "expectedProposalFile": { "type": "string", "minLength": 1 },
+    "request": {
+      "type": "object",
+      "required": ["prompt", "sectionId", "trackId", "instrumentRole"],
+      "properties": {
+        "prompt": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "trackId": { "type": "string", "minLength": 1 },
+        "instrumentRole": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "structureContext": {
+      "type": "object",
+      "required": [
+        "pipelineFunctions",
+        "recursiveRoot",
+        "hasPrimitiveInventory",
+        "hasRecursiveDecomposition"
+      ],
+      "properties": {
+        "pipelineFunctions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "recursiveRoot": {
+          "type": "object",
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "type": "string" },
+            "id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "hasPrimitiveInventory": { "type": "boolean" },
+        "hasRecursiveDecomposition": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "catalogContext": {
+      "type": "object",
+      "required": [
+        "hasMusicalQuery",
+        "hasQueryEvidence",
+        "hasDetailEvidence",
+        "hasNoteEvidence"
+      ],
+      "properties": {
+        "hasMusicalQuery": { "type": "boolean" },
+        "hasQueryEvidence": { "type": "boolean" },
+        "hasDetailEvidence": { "type": "boolean" },
+        "hasNoteEvidence": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

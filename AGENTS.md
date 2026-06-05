@@ -125,6 +125,17 @@ A good NIMBLE cycle ends with at least one of the following:
 
 **Important note. NIMBLE does not mean that North Star documents should be written to the algorithm. North Star documents only cover the N in NIMBLE. So don't drift**
 
+## MusicGraphDAW Anti-Drift Rules
+
+- Treat `NEW_REPO_GOAL_PROMPT_AND_SPEC.md` as the current implementation target.
+- The full product goal is a native Windows-first structure-aware MIDI composition DAW.
+- The first build target is only a validation checkpoint, not a reduced product vision.
+- Preserve the old Flask/browser app as research unless explicitly migrating a lesson or data contract.
+- Do not make flat clips, flat sections, or AI chat the source of truth.
+- Keep realtime audio/MIDI isolated from AI, disk I/O, catalog search, plugin scanning, and blocking work.
+- Keep `complete_song`, ordered `contains` edges, canonical patterns, pattern instances, families, collections, and provenance explicit in schemas and tests.
+- Generated notes must remain proposals until accepted by the user.
+
 ## Skills
 
 ### Full NIMBLE Skill

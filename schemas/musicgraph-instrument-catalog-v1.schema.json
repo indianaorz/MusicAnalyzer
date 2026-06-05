@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicgraph.local/schemas/musicgraph-instrument-catalog-v1.schema.json",
+  "title": "MusicGraph Instrument Catalog",
+  "type": "object",
+  "required": ["schemaVersion", "sourceRoots", "summary", "instruments"],
+  "properties": {
+    "schemaVersion": { "const": "musicgraph-instrument-catalog/v1" },
+    "sourceRoots": {
+      "type": "object",
+      "required": ["vst3", "sf2"],
+      "properties": {
+        "vst3": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sf2": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "builtin", "vst3", "sf2"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "builtin": { "type": "integer", "minimum": 0 },
+        "vst3": { "type": "integer", "minimum": 0 },
+        "sf2": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "pluginFormat", "available", "warnings"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["builtin", "vst3", "sf2"] },
+          "name": { "type": "string", "minLength": 1 },
+          "pluginFormat": { "enum": ["built_in", "VST3", "SoundFont2"] },
+          "path": { "type": "string", "minLength": 1 },
+          "available": { "type": "boolean" },
+          "sf2PresetCount": { "type": "integer", "minimum": 0 },
+          "sf2Presets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "bank", "preset"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "bank": { "type": "integer", "minimum": 0 },
+                "preset": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
